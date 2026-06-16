@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AGRO EVOLUTION — A Jornada da Agricultura 1.0 ao Agro 5.0. Projeto Agrinho 2026 por Mel Luize."/>
+<meta name="author" content="Mel Luize"/>
+<title>AGRO EVOLUTION | Agrinho 2026 | Mel Luize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-dark: #0a3d1f;
+  --green-mid: #166534;
+  --green-light: #22c55e;
+  --green-neon: #4ade80;
+  --blue-tech: #0ea5e9;
+  --blue-dark: #0c4a6e;
+  --blue-neon: #38bdf8;
+  --gold: #f59e0b;
+  --white: #f8fafc;
+  --gray-light: #94a3b8;
+  --gray-mid: #334155;
+  --dark: #050f05;
+  --darker: #020a02;
+  --card-bg: rgba(10,30,15,0.85);
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.1);
+  --font-main: 'Poppins', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-mont: 'Montserrat', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  --glow-green: 0 0 30px rgba(74,222,128,0.3);
+  --glow-blue: 0 0 30px rgba(56,189,248,0.3);
+}
+[data-theme="light"] {
+  --dark: #f0fdf4;
+  --darker: #dcfce7;
+  --card-bg: rgba(240,253,244,0.9);
+  --glass: rgba(0,0,0,0.04);
+  --glass-border: rgba(0,0,0,0.1);
+  --white: #0f172a;
+  --gray-light: #374151;
+  --gray-mid: #d1fae5;
+}
+[data-theme="contrast"] {
+  --dark: #000000;
+  --darker: #000000;
+  --card-bg: #000000;
+  --white: #ffff00;
+  --gray-light: #ffffff;
+  --green-light: #00ff00;
+  --blue-tech: #00ffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;width:100%}
+body{
+  font-family:var(--font-main);
+  background:var(--darker);
+  color:var(--white);
+  overflow-x:hidden;
+  width:100%;
+  min-width:0;
+  transition:background 0.3s,color 0.3s;
+}
+::selection{background:var(--green-light);color:#000}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--darker)}
+::-webkit-scrollbar-thumb{background:var(--green-mid);border-radius:3px}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;outline:none;font-family:var(--font-main)}
+a{text-decoration:none;color:inherit}
+
+/* ── ACCESSIBILITY FLOATING BUTTON (WhatsApp style) ── */
+#a11y-fab{
+  position:fixed;bottom:28px;left:24px;z-index:9999;
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+}
+#a11y-toggle{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green-mid),var(--green-dark));
+  color:#fff;font-size:1.35rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(34,197,94,0.5);
+  border:none;cursor:pointer;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+             box-shadow 0.3s ease,
+             background 0.3s ease;
+  position:relative;z-index:2;
+  flex-shrink:0;
+}
+#a11y-toggle:hover{
+  transform:scale(1.12);
+  box-shadow:0 10px 36px rgba(74,222,128,0.6);
+}
+#a11y-toggle.open{
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+  transform:rotate(45deg) scale(1.08);
+}
+/* Pulse ring when closed */
+#a11y-toggle::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(74,222,128,0.4);
+  animation:a11y-pulse 2.5s ease-out infinite;
+  pointer-events:none;
+}
+@keyframes a11y-pulse{
+  0%{transform:scale(1);opacity:0.8}
+  100%{transform:scale(1.7);opacity:0}
+}
+#a11y-toggle.open::before{animation:none;opacity:0}
+
+/* Options panel — stacked vertically above the button */
+#a11y-options{
+  display:flex;flex-direction:column;gap:10px;
+  pointer-events:none;
+  position:absolute;bottom:68px;left:0;
+}
+.a11y-opt{
+  display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateY(12px) scale(0.88);
+  transition:opacity 0.22s ease, transform 0.22s ease;
+  pointer-events:none;
+}
+/* Show options when FAB is open */
+#a11y-fab.is-open .a11y-opt{
+  opacity:1;transform:translateY(0) scale(1);
+  pointer-events:all;
+}
+/* Stagger delays */
+#a11y-fab.is-open .a11y-opt:nth-child(1){transition-delay:0.04s}
+#a11y-fab.is-open .a11y-opt:nth-child(2){transition-delay:0.08s}
+#a11y-fab.is-open .a11y-opt:nth-child(3){transition-delay:0.12s}
+#a11y-fab.is-open .a11y-opt:nth-child(4){transition-delay:0.16s}
+#a11y-fab.is-open .a11y-opt:nth-child(5){transition-delay:0.20s}
+
+.a11y-opt-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(10,20,10,0.92);
+  border:1.5px solid rgba(74,222,128,0.35);
+  color:var(--white);font-size:1rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  transition:background 0.2s,transform 0.2s,box-shadow 0.2s;
+  backdrop-filter:blur(8px);
+  box-shadow:0 4px 16px rgba(0,0,0,0.4);
+}
+.a11y-opt-btn:hover{
+  background:var(--green-mid);
+  transform:scale(1.1);
+  box-shadow:0 6px 20px rgba(74,222,128,0.4);
+}
+.a11y-opt-label{
+  white-space:nowrap;
+  background:rgba(10,20,10,0.88);
+  backdrop-filter:blur(8px);
+  color:var(--green-neon);
+  font-size:0.78rem;font-weight:600;
+  padding:5px 12px;border-radius:20px;
+  border:1px solid rgba(74,222,128,0.2);
+  box-shadow:0 2px 10px rgba(0,0,0,0.4);
+  pointer-events:none;
+}
+/* Backdrop to close on outside click */
+#a11y-backdrop{
+  display:none;position:fixed;inset:0;z-index:9998;
+}
+#a11y-fab.is-open ~ #a11y-backdrop{display:block}
+
+/* NAVBAR */
+#navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(2,10,2,0.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(74,222,128,0.15);
+  padding:0 2rem;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 4px 30px rgba(0,0,0,0.5);
+  transition:var(--transition);
+  box-sizing:border-box;
+}
+.nav-logo{
+  font-family:var(--font-mont);font-weight:900;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--green-light),var(--blue-tech));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:2px;cursor:pointer;
+}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:500;
+  color:var(--gray-light);transition:var(--transition);letter-spacing:0.5px;
+}
+.nav-links a:hover,.nav-links a.active{
+  background:rgba(74,222,128,0.15);color:var(--green-light);
+}
+.nav-cta{
+  padding:8px 18px;border-radius:25px;font-size:0.8rem;font-weight:700;
+  background:linear-gradient(135deg,var(--green-mid),var(--green-dark));
+  color:#fff;border:1px solid var(--green-light);
+  transition:var(--transition);letter-spacing:1px;
+  box-shadow:0 0 20px rgba(34,197,94,0.3);
+}
+.nav-cta:hover{box-shadow:var(--glow-green);transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--green-light);border-radius:2px;transition:var(--transition)}
+
+/* HERO */
+#hero{
+  min-height:100vh;width:100%;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:#020a02;
+}
+/* Vídeo cinematográfico de fundo */
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  object-fit:cover;object-position:center;
+  /* fallback para quando o vídeo não carrega */
+  background:linear-gradient(180deg,#020a02 0%,#051205 50%,#020a02 100%);
+}
+/* Fallback: imagem estática quando vídeo não disponível */
+.hero-video-fallback{
+  position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  background-image:url('https://images.pexels.com/photos/34182315/pexels-photo-34182315.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1080&w=1920');
+  background-size:cover;background-position:center;
+  display:none; /* shown via JS if video fails */
+}
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;
+  background:
+    linear-gradient(180deg,
+      rgba(2,10,2,0.72) 0%,
+      rgba(5,18,5,0.55) 45%,
+      rgba(2,10,2,0.80) 100%),
+    radial-gradient(ellipse at 20% 60%,rgba(22,101,52,0.35) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 25%,rgba(14,165,233,0.15) 0%,transparent 45%);
+}
+/* Scan lines sutis — efeito cinematográfico */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,transparent 2px,
+    rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px
+  );
+  pointer-events:none;
+}
+/* Barra de cor na base — efeito widescreen */
+.hero-cinema-bar{
+  position:absolute;bottom:0;left:0;right:0;height:3px;z-index:6;
+  background:linear-gradient(90deg,transparent,var(--green-neon),var(--blue-tech),transparent);
+  opacity:0.7;
+}
+.hero-img{ display:none; } /* substituída pelo vídeo */
+#particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-content{
+  position:relative;z-index:5;text-align:center;
+  width:100%;max-width:1100px;padding:100px 2rem 60px;
+  box-sizing:border-box;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 18px;border-radius:25px;margin-bottom:24px;
+  background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);
+  font-size:0.75rem;font-weight:600;letter-spacing:2px;color:var(--green-neon);
+  text-transform:uppercase;
+}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--green-neon);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.7)}50%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.hero-title{
+  font-family:var(--font-mont);font-size:clamp(3rem,9vw,8rem);font-weight:900;
+  line-height:0.95;letter-spacing:-2px;margin-bottom:16px;
+}
+.hero-title .t1{
+  display:block;
+  background:linear-gradient(135deg,#fff 0%,var(--green-neon) 50%,var(--blue-tech) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title .t2{
+  display:block;font-size:clamp(1.2rem,3vw,2.5rem);font-weight:400;
+  color:var(--gray-light);letter-spacing:4px;margin-top:8px;
+  -webkit-text-fill-color:var(--gray-light);
+}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.25rem);color:var(--gray-light);
+  max-width:700px;margin:0 auto 40px;line-height:1.7;font-weight:300;
+}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.btn-primary{
+  padding:16px 36px;border-radius:50px;font-size:1rem;font-weight:700;
+  background:linear-gradient(135deg,var(--green-light),var(--green-mid));
+  color:#fff;letter-spacing:1px;transition:var(--transition);
+  box-shadow:0 8px 32px rgba(34,197,94,0.4);
+}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(34,197,94,0.5)}
+.btn-outline{
+  padding:16px 36px;border-radius:50px;font-size:1rem;font-weight:600;
+  background:transparent;color:var(--white);letter-spacing:1px;
+  border:1.5px solid rgba(255,255,255,0.3);transition:var(--transition);
+}
+.btn-outline:hover{background:rgba(255,255,255,0.08);transform:translateY(-4px);border-color:var(--green-light)}
+.btn-tech{
+  padding:16px 36px;border-radius:50px;font-size:1rem;font-weight:600;
+  background:rgba(14,165,233,0.15);color:var(--blue-neon);letter-spacing:1px;
+  border:1.5px solid rgba(14,165,233,0.4);transition:var(--transition);
+}
+.btn-tech:hover{background:rgba(14,165,233,0.25);transform:translateY(-4px);box-shadow:var(--glow-blue)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;max-width:900px;margin:0 auto;
+}
+.hero-stat{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;padding:20px;text-align:center;backdrop-filter:blur(10px);
+  transition:var(--transition);
+}
+.hero-stat:hover{background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.3);transform:translateY(-4px)}
+.hero-stat .stat-num{
+  font-family:var(--font-mont);font-size:2rem;font-weight:900;
+  background:linear-gradient(135deg,var(--green-neon),var(--blue-tech));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-stat .stat-label{font-size:0.75rem;color:var(--gray-light);margin-top:4px;line-height:1.4}
+.scroll-indicator{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5;
+  animation:bounce-scroll 2s infinite;color:var(--gray-light);font-size:0.75rem;
+}
+@keyframes bounce-scroll{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+.scroll-indicator .arrow{
+  width:28px;height:28px;border-right:2px solid var(--green-light);
+  border-bottom:2px solid var(--green-light);transform:rotate(45deg);
+  border-radius:2px;
+}
+
+/* SECTIONS COMMON */
+section{padding:100px 2rem;width:100%;box-sizing:border-box;overflow-x:hidden}
+.section-inner{max-width:1200px;margin:0 auto;width:100%}
+
+/* Prevent any child from causing horizontal overflow */
+.challenge-grid,.tech-grid,.gallery-grid,.videos-grid,.edu-grid,
+.sources-grid,.sustent-grid,.futuro-grid,.brasil-grid,.dash-grid,
+.hero-stats,.sim-layout,.ia-layout,.dash-main,.brasil-intro,
+.chart-row,.timeline-container{
+  min-width:0;
+}
+
+.section-tag{
+  display:inline-block;padding:4px 16px;border-radius:20px;
+  font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);
+  color:var(--green-neon);margin-bottom:16px;
+}
+.section-title{
+  font-family:var(--font-mont);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;
+  line-height:1.1;margin-bottom:16px;
+}
+.section-sub{color:var(--gray-light);font-size:1.05rem;line-height:1.7;max-width:700px}
+.gradient-text{
+  background:linear-gradient(135deg,var(--green-neon),var(--blue-tech));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* SECTION 02 — DESAFIO GLOBAL */
+#desafio{background:linear-gradient(180deg,var(--darker) 0%,#031205 100%)}
+.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px}
+.challenge-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:32px;transition:var(--transition);
+  position:relative;overflow:hidden;
+}
+.challenge-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green-light),var(--blue-tech));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease;
+}
+.challenge-card:hover::before{transform:scaleX(1)}
+.challenge-card:hover{transform:translateY(-8px);border-color:rgba(74,222,128,0.3);box-shadow:0 24px 60px rgba(0,0,0,0.5)}
+.challenge-icon{font-size:2.5rem;margin-bottom:20px}
+.challenge-card h3{font-size:1.3rem;font-weight:700;margin-bottom:12px;color:var(--white)}
+.challenge-card p{color:var(--gray-light);line-height:1.7;font-size:0.9rem}
+.challenge-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;margin-top:20px;overflow:hidden}
+.challenge-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green-light),var(--blue-tech));width:0%;transition:width 1.5s ease 0.3s}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;align-items:center}
+.chart-visual{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:20px;padding:32px}
+.chart-title{font-weight:700;font-size:1.1rem;margin-bottom:24px;color:var(--green-neon)}
+.bar-chart-item{margin-bottom:20px}
+.bar-label{display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem}
+.bar-label span:last-child{color:var(--green-neon);font-weight:700}
+.bar-track{height:10px;background:rgba(255,255,255,0.08);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--green-mid),var(--green-neon));width:0;transition:width 1.5s ease}
+.stats-large{display:flex;flex-direction:column;gap:20px}
+.stat-large-item{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:16px;padding:24px;display:flex;align-items:center;gap:20px}
+.stat-large-num{font-family:var(--font-mont);font-size:2.5rem;font-weight:900;color:var(--green-neon);min-width:100px}
+.stat-large-desc h4{font-size:1rem;font-weight:600;margin-bottom:4px}
+.stat-large-desc p{color:var(--gray-light);font-size:0.85rem}
+
+/* SECTION 03 — TIMELINE */
+#timeline{background:#031205}
+.timeline-container{position:relative;margin-top:60px}
+.timeline-line{
+  position:absolute;left:50%;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--green-dark),var(--green-light),var(--blue-tech));
+  transform:translateX(-50%);border-radius:2px;
+}
+.timeline-items{display:flex;flex-direction:column;gap:0}
+.tl-item{
+  display:grid;grid-template-columns:1fr 80px 1fr;align-items:start;
+  margin-bottom:20px;
+}
+.tl-content{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:28px;transition:var(--transition);
+}
+.tl-content:hover{transform:scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+.tl-item:nth-child(odd) .tl-content{margin-right:20px}
+.tl-item:nth-child(even) .tl-content{margin-left:20px;grid-column:3}
+.tl-item:nth-child(even) .tl-dot-wrap{grid-row:1;grid-column:2}
+.tl-dot-wrap{display:flex;justify-content:center;align-items:flex-start;padding-top:28px}
+.tl-dot{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:900;font-family:var(--font-mont);
+  border:3px solid var(--green-light);
+  background:var(--darker);color:var(--green-neon);
+  box-shadow:0 0 20px rgba(74,222,128,0.4);
+  flex-shrink:0;
+}
+.tl-era{
+  font-size:0.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--green-neon);margin-bottom:8px;
+}
+.tl-content h3{font-size:1.4rem;font-weight:800;margin-bottom:12px}
+.tl-content p{color:var(--gray-light);font-size:0.875rem;line-height:1.7;margin-bottom:16px}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tl-tag{
+  padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:600;
+  background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);
+  color:var(--green-neon);
+}
+.tl-tag.blue{background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.2);color:var(--blue-neon)}
+.tl-img{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+
+/* SECTION 04 — GALLERY */
+#galeria{background:linear-gradient(180deg,#031205 0%,var(--darker) 100%)}
+.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.filter-btn{
+  padding:8px 20px;border-radius:25px;font-size:0.8rem;font-weight:600;
+  background:var(--glass);border:1px solid var(--glass-border);color:var(--gray-light);
+  transition:var(--transition);letter-spacing:1px;
+}
+.filter-btn.active,.filter-btn:hover{background:rgba(74,222,128,0.2);color:var(--green-neon);border-color:rgba(74,222,128,0.4)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+}
+.gallery-item{
+  border-radius:16px;overflow:hidden;position:relative;
+  cursor:pointer;group:true;
+  border:1px solid var(--glass-border);
+  aspect-ratio:16/10;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
+  opacity:0;transition:opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay h4{font-size:1rem;font-weight:700;margin-bottom:4px}
+.gallery-overlay p{font-size:0.75rem;color:var(--gray-light)}
+.gallery-zoom{
+  position:absolute;top:12px;right:12px;width:36px;height:36px;
+  background:rgba(0,0,0,0.6);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1rem;border:1px solid rgba(255,255,255,0.2);
+  transition:var(--transition);
+}
+.gallery-item:hover .gallery-zoom{background:var(--green-mid)}
+.lightbox{
+  position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.95);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(10px);
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;object-fit:contain;box-shadow:0 40px 100px rgba(0,0,0,0.8)}
+.lightbox-close{
+  position:absolute;top:20px;right:20px;width:48px;height:48px;
+  background:rgba(255,255,255,0.1);border-radius:50%;font-size:1.5rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.2);color:#fff;transition:var(--transition);
+}
+.lightbox-close:hover{background:var(--green-mid)}
+
+
+/* SECTION 05 — TECNOLOGIAS */
+#tecnologias{background:var(--darker)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:60px}
+.tech-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:24px;padding:32px;transition:var(--transition);
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.tech-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(74,222,128,0.08) 0%,transparent 70%);
+  opacity:0;transition:opacity 0.4s;pointer-events:none;
+}
+.tech-card:hover::after{opacity:1}
+.tech-card:hover{transform:translateY(-10px) scale(1.02);border-color:rgba(74,222,128,0.4);box-shadow:0 32px 80px rgba(0,0,0,0.6),var(--glow-green)}
+.tech-icon{
+  width:70px;height:70px;border-radius:18px;font-size:2rem;
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(74,222,128,0.15),rgba(14,165,233,0.15));
+  border:1px solid rgba(74,222,128,0.2);transition:var(--transition);
+}
+.tech-card:hover .tech-icon{transform:rotate(5deg) scale(1.1);box-shadow:var(--glow-green)}
+.tech-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.tech-card p{color:var(--gray-light);font-size:0.85rem;line-height:1.7;margin-bottom:16px}
+.tech-benefits{display:flex;flex-direction:column;gap:6px}
+.tech-benefit{
+  display:flex;align-items:center;gap:8px;font-size:0.8rem;
+  color:var(--gray-light);
+}
+.tech-benefit::before{content:'✓';color:var(--green-neon);font-weight:700;font-size:0.9rem;flex-shrink:0}
+.tech-impact{
+  display:inline-flex;align-items:center;gap:6px;margin-top:16px;
+  padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:700;
+  background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);
+  color:var(--green-neon);
+}
+
+/* SECTION 06 — DASHBOARD */
+#dashboard{background:linear-gradient(180deg,var(--darker) 0%,#020c15 100%)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:40px}
+.dash-kpi{
+  background:rgba(10,20,30,0.9);border:1px solid rgba(14,165,233,0.2);
+  border-radius:16px;padding:24px;text-align:center;transition:var(--transition);
+  position:relative;overflow:hidden;
+}
+.dash-kpi::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue-tech),var(--green-neon));
+}
+.dash-kpi:hover{border-color:rgba(14,165,233,0.5);transform:scale(1.04)}
+.dash-kpi .kpi-icon{font-size:1.8rem;margin-bottom:12px}
+.dash-kpi .kpi-val{font-family:var(--font-mont);font-size:2rem;font-weight:900;color:var(--blue-neon)}
+.dash-kpi .kpi-label{font-size:0.75rem;color:var(--gray-light);margin-top:4px}
+.dash-kpi .kpi-status{
+  display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.65rem;font-weight:700;
+  background:rgba(34,197,94,0.15);color:var(--green-neon);margin-top:8px;
+}
+.dash-main{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.dash-chart-big{
+  background:rgba(10,20,30,0.9);border:1px solid rgba(14,165,233,0.2);
+  border-radius:20px;padding:32px;
+}
+.dash-chart-big h3{font-size:1.1rem;font-weight:700;margin-bottom:24px;color:var(--blue-neon)}
+.mini-chart{display:flex;align-items:flex-end;gap:8px;height:120px}
+.mini-bar{
+  flex:1;border-radius:6px 6px 0 0;min-width:20px;
+  background:linear-gradient(180deg,var(--green-neon),var(--green-mid));
+  transition:height 1.5s ease,opacity 0.3s;cursor:pointer;position:relative;
+}
+.mini-bar:hover{opacity:0.8}
+.mini-bar-label{text-align:center;font-size:0.6rem;color:var(--gray-light);margin-top:8px;padding-bottom:4px}
+.mini-chart-wrap{display:flex;flex-direction:column}
+.mini-chart-labels{display:flex;gap:8px;margin-top:4px}
+.mini-chart-labels span{flex:1;text-align:center;font-size:0.6rem;color:var(--gray-light)}
+.dash-side{display:flex;flex-direction:column;gap:16px}
+.dash-ring-card{
+  background:rgba(10,20,30,0.9);border:1px solid rgba(14,165,233,0.2);
+  border-radius:20px;padding:24px;text-align:center;
+}
+.ring-label{font-size:0.85rem;color:var(--gray-light);margin-bottom:16px;font-weight:600}
+.ring-svg{width:120px;height:120px;margin:0 auto}
+.ring-track{fill:none;stroke:rgba(255,255,255,0.08);stroke-width:10}
+.ring-fill{fill:none;stroke-width:10;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 2s ease}
+.ring-text{font-family:var(--font-mont);font-size:1.2rem;font-weight:900;fill:var(--white)}
+.ring-sub{font-size:0.5rem;fill:var(--gray-light)}
+.sensor-list{display:flex;flex-direction:column;gap:10px}
+.sensor-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;background:rgba(255,255,255,0.03);
+  border-radius:10px;border:1px solid var(--glass-border);font-size:0.85rem;
+}
+.sensor-dot{width:8px;height:8px;border-radius:50%;margin-right:8px;flex-shrink:0;animation:pulse-dot 2s infinite}
+.sensor-dot.green{background:var(--green-neon)}
+.sensor-dot.blue{background:var(--blue-neon)}
+.sensor-dot.gold{background:var(--gold)}
+.sensor-val{font-weight:700;color:var(--green-neon)}
+
+/* SECTION 07 — SIMULADOR */
+#simulador{background:#031205}
+.sim-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:60px}
+.sim-form{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:24px;padding:40px}
+.sim-form h3{font-size:1.3rem;font-weight:700;margin-bottom:24px;color:var(--green-neon)}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--gray-light);margin-bottom:8px;letter-spacing:0.5px}
+.form-group input,.form-group select{
+  width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);border-radius:12px;
+  color:var(--white);font-family:var(--font-main);font-size:0.9rem;
+  transition:var(--transition);
+}
+.form-group input:focus,.form-group select:focus{
+  outline:none;border-color:var(--green-neon);box-shadow:0 0 0 3px rgba(74,222,128,0.15);
+}
+.form-group input[type=range]{padding:0;height:auto;cursor:pointer}
+.range-val{text-align:right;font-size:0.85rem;color:var(--green-neon);font-weight:700;margin-top:6px}
+.sim-btn{
+  width:100%;padding:16px;border-radius:14px;font-size:1rem;font-weight:700;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--green-light),var(--green-mid));
+  color:#fff;transition:var(--transition);box-shadow:0 8px 32px rgba(34,197,94,0.3);
+}
+.sim-btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(34,197,94,0.5)}
+.sim-results{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:24px;padding:40px}
+.sim-results h3{font-size:1.3rem;font-weight:700;margin-bottom:24px;color:var(--blue-neon)}
+.result-item{margin-bottom:24px}
+.result-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.result-label{font-size:0.85rem;font-weight:600}
+.result-value{font-family:var(--font-mont);font-size:1.1rem;font-weight:900;color:var(--green-neon)}
+.result-bar{height:10px;background:rgba(255,255,255,0.08);border-radius:5px;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:5px;width:0%;transition:width 1.2s ease;background:linear-gradient(90deg,var(--green-mid),var(--green-neon))}
+.esg-score{
+  text-align:center;padding:32px;
+  background:linear-gradient(135deg,rgba(74,222,128,0.1),rgba(14,165,233,0.1));
+  border-radius:16px;border:1px solid rgba(74,222,128,0.2);margin-top:16px;
+}
+.esg-num{font-family:var(--font-mont);font-size:4rem;font-weight:900;color:var(--green-neon)}
+.esg-label{font-size:1rem;color:var(--gray-light)}
+
+/* SECTION 08 — IA */
+#ia{background:linear-gradient(180deg,#031205 0%,#020c15 100%)}
+.ia-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:60px}
+.ia-terminal{
+  background:rgba(0,0,0,0.9);border:1px solid rgba(74,222,128,0.3);
+  border-radius:20px;overflow:hidden;font-family:'Courier New',monospace;
+  box-shadow:0 0 60px rgba(74,222,128,0.1);
+}
+.ia-terminal-header{
+  background:rgba(74,222,128,0.1);padding:12px 20px;
+  display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(74,222,128,0.2);
+}
+.ia-dot{width:10px;height:10px;border-radius:50%}
+.ia-dot:nth-child(1){background:#ff5f57}
+.ia-dot:nth-child(2){background:#febc2e}
+.ia-dot:nth-child(3){background:#28c840}
+.ia-terminal-title{margin-left:8px;font-size:0.75rem;color:var(--gray-light);font-family:var(--font-main)}
+.ia-terminal-body{padding:24px;min-height:350px;max-height:400px;overflow-y:auto}
+.ia-line{font-size:0.8rem;line-height:1.8;margin-bottom:2px}
+.ia-line.cmd{color:var(--green-neon)}
+.ia-line.out{color:#a3e6c0}
+.ia-line.warn{color:var(--gold)}
+.ia-line.err{color:#f87171}
+.ia-line.info{color:var(--blue-neon)}
+.ia-cursor{display:inline-block;width:8px;height:14px;background:var(--green-neon);animation:cursor-blink 1s infinite;vertical-align:middle}
+@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}
+.ia-controls{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:20px;padding:32px}
+.ia-controls h3{font-size:1.1rem;font-weight:700;margin-bottom:20px;color:var(--blue-neon)}
+.ia-input-group{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.ia-field label{font-size:0.75rem;font-weight:600;color:var(--gray-light);display:block;margin-bottom:6px}
+.ia-field select,.ia-field input{
+  width:100%;padding:10px 14px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);border-radius:10px;
+  color:var(--white);font-size:0.85rem;font-family:var(--font-main);
+}
+.ia-field select:focus,.ia-field input:focus{outline:none;border-color:var(--blue-neon)}
+.ia-run-btn{
+  width:100%;padding:14px;border-radius:12px;font-size:0.95rem;font-weight:700;
+  background:linear-gradient(135deg,#0ea5e9,#0369a1);color:#fff;
+  transition:var(--transition);box-shadow:0 8px 32px rgba(14,165,233,0.3);
+  margin-top:8px;
+}
+.ia-run-btn:hover{transform:translateY(-3px);box-shadow:var(--glow-blue)}
+.ia-alerts{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.ia-alert{
+  padding:12px 16px;border-radius:10px;font-size:0.82rem;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.ia-alert.success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:var(--green-neon)}
+.ia-alert.warn{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);color:var(--gold)}
+.ia-alert.info{background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);color:var(--blue-neon)}
+
+/* SECTION 09 — AGRO BRASIL */
+#brasil{background:var(--darker)}
+.brasil-intro{
+  background:linear-gradient(135deg,rgba(0,100,40,0.2),rgba(0,40,80,0.2));
+  border:1px solid rgba(74,222,128,0.2);border-radius:24px;
+  padding:48px;margin-bottom:60px;display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center;
+}
+.brasil-intro h3{font-size:2rem;font-weight:800;margin-bottom:16px}
+.brasil-intro p{color:var(--gray-light);line-height:1.8;margin-bottom:16px}
+.brasil-num{font-family:var(--font-mont);font-size:3rem;font-weight:900;color:var(--green-neon);display:block}
+.brasil-num-label{font-size:0.85rem;color:var(--gray-light)}
+.brasil-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.brasil-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:28px;transition:var(--transition);
+}
+.brasil-card:hover{transform:translateY(-6px);border-color:rgba(74,222,128,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.brasil-card-icon{font-size:2rem;margin-bottom:14px}
+.brasil-card h4{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.brasil-card p{color:var(--gray-light);font-size:0.85rem;line-height:1.7}
+.brasil-table{
+  width:100%;border-collapse:collapse;margin-top:48px;
+  background:var(--card-bg);border-radius:16px;overflow:hidden;
+  border:1px solid var(--glass-border);
+  display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.brasil-table th{
+  background:rgba(74,222,128,0.1);padding:14px 20px;text-align:left;
+  font-size:0.8rem;font-weight:700;color:var(--green-neon);
+  border-bottom:1px solid rgba(74,222,128,0.2);letter-spacing:1px;
+}
+.brasil-table td{
+  padding:14px 20px;font-size:0.85rem;color:var(--gray-light);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.brasil-table tr:hover td{background:rgba(74,222,128,0.04);color:var(--white)}
+.brasil-table .highlight{color:var(--green-neon);font-weight:700}
+
+/* ── MAPA INTERATIVO DO BRASIL ──────────────────────────────── */
+.brasil-map-section{margin:60px 0}
+.brasil-map-section h3{
+  font-family:var(--font-mont);font-size:1.6rem;font-weight:800;
+  margin-bottom:8px;text-align:center;
+}
+.brasil-map-section .map-subtitle{
+  text-align:center;color:var(--gray-light);font-size:0.9rem;margin-bottom:40px;
+}
+.map-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+}
+.map-svg-wrap{
+  position:relative;background:rgba(255,255,255,0.02);
+  border:1px solid rgba(74,222,128,0.12);border-radius:20px;
+  padding:20px;overflow:hidden;
+}
+.map-svg-wrap svg{width:100%;height:auto;display:block}
+
+/* Regiões do mapa — SVG paths */
+.br-region{
+  fill:rgba(27,107,58,0.35);
+  stroke:rgba(74,222,128,0.35);stroke-width:1.5px;
+  cursor:pointer;
+  transition:fill 0.25s ease,filter 0.25s ease,stroke 0.25s ease;
+}
+.br-region:hover,.br-region.active{
+  fill:rgba(74,222,128,0.55);
+  stroke:var(--green-neon);stroke-width:2.5px;
+  filter:drop-shadow(0 0 12px rgba(74,222,128,0.5));
+}
+.br-region.norte{fill:rgba(14,165,233,0.3);stroke:rgba(56,189,248,0.4)}
+.br-region.norte:hover,.br-region.norte.active{fill:rgba(56,189,248,0.55);stroke:var(--blue-neon);filter:drop-shadow(0 0 12px rgba(56,189,248,0.5))}
+.br-region.nordeste{fill:rgba(245,158,11,0.3);stroke:rgba(245,158,11,0.4)}
+.br-region.nordeste:hover,.br-region.nordeste.active{fill:rgba(245,158,11,0.55);stroke:var(--gold);filter:drop-shadow(0 0 12px rgba(245,158,11,0.5))}
+.br-region.co{fill:rgba(22,101,52,0.45);stroke:rgba(74,222,128,0.5)}
+.br-region.co:hover,.br-region.co.active{fill:rgba(74,222,128,0.65);stroke:var(--green-neon);filter:drop-shadow(0 0 14px rgba(74,222,128,0.6))}
+.br-region.sudeste{fill:rgba(168,85,247,0.3);stroke:rgba(192,132,252,0.4)}
+.br-region.sudeste:hover,.br-region.sudeste.active{fill:rgba(192,132,252,0.55);stroke:#c084fc;filter:drop-shadow(0 0 12px rgba(192,132,252,0.5))}
+.br-region.sul{fill:rgba(239,68,68,0.3);stroke:rgba(252,165,165,0.4)}
+.br-region.sul:hover,.br-region.sul.active{fill:rgba(252,165,165,0.5);stroke:#fca5a5;filter:drop-shadow(0 0 12px rgba(252,165,165,0.5))}
+
+/* Rótulos das regiões no SVG */
+.map-region-label{
+  fill:rgba(255,255,255,0.75);font-size:9px;font-weight:700;
+  font-family:'Montserrat',sans-serif;letter-spacing:0.8px;
+  text-transform:uppercase;pointer-events:none;text-anchor:middle;
+}
+
+/* Legenda do mapa */
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;
+}
+.map-legend-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.72rem;color:var(--gray-light);cursor:pointer;
+  padding:4px 10px;border-radius:20px;
+  border:1px solid rgba(255,255,255,0.08);
+  transition:background 0.2s,border-color 0.2s;
+}
+.map-legend-item:hover{background:rgba(255,255,255,0.06)}
+.map-legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* Painel de dados da região */
+.map-data-panel{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:32px;min-height:420px;
+  display:flex;flex-direction:column;
+  transition:var(--transition);
+}
+.map-panel-default{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:12px;
+}
+.map-panel-default .map-arrow-hint{
+  font-size:2.5rem;animation:point-arrow 1.5s ease-in-out infinite alternate;
+}
+@keyframes point-arrow{
+  from{transform:translateX(0)}
+  to{transform:translateX(-8px)}
+}
+.map-panel-default p{color:var(--gray-light);font-size:0.9rem;max-width:200px;line-height:1.5}
+.map-panel-content{display:none}
+.map-panel-content.visible{display:block}
+
+.map-region-header{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+  padding-bottom:18px;border-bottom:1px solid var(--glass-border);
+}
+.map-region-flag{font-size:2.4rem}
+.map-region-name{font-family:var(--font-mont);font-size:1.3rem;font-weight:800}
+.map-region-tag{
+  font-size:0.7rem;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-top:4px;
+  display:inline-block;
+}
+
+/* Estatísticas da região */
+.map-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.map-stat-box{
+  background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);
+  border-radius:12px;padding:14px;
+}
+.map-stat-label{font-size:0.7rem;color:var(--gray-light);letter-spacing:0.5px;margin-bottom:4px}
+.map-stat-value{font-family:var(--font-mont);font-size:1rem;font-weight:700;color:var(--white)}
+.map-stat-value.accent{color:var(--green-neon)}
+
+/* Índice de sustentabilidade */
+.map-sustain-label{
+  font-size:0.75rem;font-weight:700;color:var(--gray-light);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.map-sustain-label span:last-child{color:var(--green-neon);font-size:0.9rem}
+.map-sustain-bar{
+  height:10px;background:rgba(255,255,255,0.08);border-radius:5px;overflow:hidden;margin-bottom:20px;
+}
+.map-sustain-fill{
+  height:100%;border-radius:5px;width:0;
+  transition:width 1s cubic-bezier(0.16,1,0.3,1) 0.2s;
+}
+
+/* Cultura e recursos */
+.map-info-row{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;
+}
+.map-chip{
+  padding:5px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  color:var(--gray-light);
+}
+.map-chip.main{background:rgba(74,222,128,0.12);border-color:rgba(74,222,128,0.25);color:var(--green-neon)}
+
+@media(max-width:768px){
+  .map-layout{grid-template-columns:1fr}
+  .map-stats-grid{grid-template-columns:1fr 1fr}
+  .brasil-intro{grid-template-columns:1fr;padding:32px}
+}
+
+/* SECTION 10 — QUIZ */
+#quiz{background:linear-gradient(180deg,var(--darker) 0%,#031205 100%)}
+.quiz-container{max-width:750px;margin:60px auto 0}
+.quiz-progress-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:32px;overflow:hidden}
+.quiz-progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green-light),var(--blue-tech));transition:width 0.5s ease;width:0%}
+.quiz-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:24px;padding:40px;text-align:center;
+}
+.quiz-num{font-size:0.75rem;font-weight:600;letter-spacing:2px;color:var(--green-neon);margin-bottom:16px;text-transform:uppercase}
+.quiz-q{font-size:1.3rem;font-weight:700;line-height:1.5;margin-bottom:32px}
+.quiz-options{display:flex;flex-direction:column;gap:12px;text-align:left}
+.quiz-opt{
+  padding:14px 20px;border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);
+  transition:var(--transition);font-size:0.9rem;font-weight:500;display:flex;align-items:center;gap:12px;
+}
+.quiz-opt:hover{background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.3)}
+.quiz-opt.correct{background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.5);color:var(--green-neon)}
+.quiz-opt.wrong{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#fca5a5}
+.quiz-opt-letter{
+  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;
+  flex-shrink:0;border:1px solid rgba(255,255,255,0.15);
+}
+.quiz-feedback{
+  margin-top:20px;padding:16px;border-radius:12px;font-size:0.9rem;
+  display:none;line-height:1.6;
+}
+.quiz-feedback.correct{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:var(--green-neon)}
+.quiz-feedback.wrong{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#fca5a5}
+.quiz-next-btn{
+  margin-top:24px;padding:14px 36px;border-radius:50px;font-size:0.95rem;font-weight:700;
+  background:linear-gradient(135deg,var(--green-light),var(--green-mid));color:#fff;
+  display:none;transition:var(--transition);
+}
+.quiz-next-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(34,197,94,0.4)}
+.quiz-result{display:none;text-align:center;padding:48px 40px}
+.quiz-score-big{font-family:var(--font-mont);font-size:5rem;font-weight:900;color:var(--green-neon)}
+.quiz-medal{font-size:4rem;margin-bottom:16px}
+.quiz-result h3{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.quiz-result p{color:var(--gray-light);margin-bottom:24px}
+.cert-btn{
+  padding:14px 32px;border-radius:50px;font-size:0.9rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),#d97706);color:#000;
+  transition:var(--transition);display:inline-flex;align-items:center;gap:8px;
+}
+.cert-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(245,158,11,0.4)}
+.ranking-table{margin-top:32px;text-align:left}
+.ranking-table h4{font-size:0.85rem;font-weight:700;color:var(--gray-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.ranking-row{
+  display:flex;align-items:center;gap:12px;padding:10px 16px;
+  background:rgba(255,255,255,0.04);border-radius:10px;margin-bottom:8px;font-size:0.85rem;
+}
+.rank-pos{width:24px;height:24px;border-radius:50%;background:var(--green-mid);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700}
+
+/* SECTION 11 — SUSTENTABILIDADE */
+#sustentabilidade{background:#031205}
+.sustent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:60px}
+.sustent-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:var(--transition);
+}
+.sustent-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(74,222,128,0.05) 0%,transparent 60%);
+  transform:translate(50%,50%);
+}
+.sustent-card:hover{transform:translateY(-8px);border-color:rgba(74,222,128,0.3)}
+.sustent-icon{font-size:2.5rem;margin-bottom:16px}
+.sustent-card h4{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.sustent-card p{color:var(--gray-light);font-size:0.85rem;line-height:1.7}
+.sustent-pct{font-family:var(--font-mont);font-size:1.5rem;font-weight:900;color:var(--green-neon);margin-top:12px}
+
+/* SECTION 12 — FUTURO 2050 */
+#futuro{
+  background:
+    radial-gradient(ellipse at 30% 50%,rgba(14,165,233,0.15) 0%,transparent 60%),
+    radial-gradient(ellipse at 70% 50%,rgba(74,222,128,0.1) 0%,transparent 50%),
+    linear-gradient(180deg,#020c15 0%,var(--darker) 100%);
+}
+.futuro-hero{
+  text-align:center;max-width:900px;margin:0 auto 80px;
+}
+.futuro-hero .section-title{font-size:clamp(2.5rem,7vw,5rem)}
+.futuro-hero p{color:var(--gray-light);font-size:1.1rem;line-height:1.8;margin-top:20px}
+.futuro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.futuro-card{
+  background:rgba(10,20,40,0.8);border:1px solid rgba(14,165,233,0.2);
+  border-radius:20px;padding:28px;transition:var(--transition);text-align:center;
+}
+.futuro-card:hover{border-color:rgba(14,165,233,0.5);transform:translateY(-8px);box-shadow:var(--glow-blue)}
+.futuro-icon{font-size:3rem;margin-bottom:16px;display:block}
+.futuro-card h4{font-size:1.1rem;font-weight:700;margin-bottom:10px;color:var(--blue-neon)}
+.futuro-card p{color:var(--gray-light);font-size:0.85rem;line-height:1.7}
+.futuro-message{
+  text-align:center;margin-top:80px;
+  background:linear-gradient(135deg,rgba(74,222,128,0.08),rgba(14,165,233,0.08));
+  border:1px solid rgba(74,222,128,0.2);border-radius:24px;padding:60px 48px;
+}
+.futuro-message h3{font-size:2rem;font-weight:800;margin-bottom:16px}
+.futuro-message p{color:var(--gray-light);font-size:1.05rem;line-height:1.8;max-width:700px;margin:0 auto}
+
+/* SECTION 13 — EDUCACIONAL */
+#educacional{background:var(--darker)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px}
+.edu-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:28px;transition:var(--transition);
+}
+.edu-card:hover{transform:translateY(-6px);border-color:rgba(74,222,128,0.3)}
+.edu-card .edu-num{font-family:var(--font-mont);font-size:2.5rem;font-weight:900;color:var(--green-neon);margin-bottom:8px}
+.edu-card h4{font-size:1rem;font-weight:700;margin-bottom:10px}
+.edu-card p{color:var(--gray-light);font-size:0.85rem;line-height:1.7}
+.edu-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:0.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);color:var(--blue-neon);margin-bottom:12px}
+
+/* SECTION 14 — FONTES */
+#fontes{background:#031205}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
+.source-card{
+  background:var(--card-bg);border:1px solid var(--glass-border);
+  border-radius:14px;padding:20px;transition:var(--transition);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.source-card:hover{border-color:rgba(74,222,128,0.3);transform:translateY(-4px)}
+.source-logo{
+  width:44px;height:44px;border-radius:10px;background:rgba(74,222,128,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.source-card h5{font-size:0.9rem;font-weight:700;margin-bottom:4px}
+.source-card p{font-size:0.75rem;color:var(--gray-light);line-height:1.5}
+
+/* FOOTER */
+footer{
+  background:rgba(0,0,0,0.95);border-top:1px solid rgba(74,222,128,0.15);
+  padding:60px 2rem 30px;text-align:center;
+  width:100%;box-sizing:border-box;
+}
+.footer-logo{
+  font-family:var(--font-mont);font-size:2.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--green-neon),var(--blue-tech));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:12px;
+}
+.footer-tagline{color:var(--gray-light);font-size:0.9rem;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.footer-divider{border:none;border-top:1px solid rgba(255,255,255,0.08);margin:32px 0}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-credit{font-size:0.8rem;color:var(--gray-light)}
+.footer-credit strong{color:var(--green-neon)}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{font-size:0.75rem;color:var(--gray-light);transition:color 0.3s}
+.footer-links a:hover{color:var(--green-neon)}
+
+/* MOBILE NAV */
+#mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;width:100%;z-index:999;
+  background:rgba(2,10,2,0.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(74,222,128,0.15);padding:20px;
+  flex-direction:column;gap:8px;
+  box-sizing:border-box;
+}
+#mobile-menu.open{display:flex}
+#mobile-menu a{
+  padding:12px 16px;border-radius:10px;font-size:0.9rem;font-weight:500;
+  color:var(--gray-light);transition:var(--transition);
+}
+#mobile-menu a:hover{background:rgba(74,222,128,0.1);color:var(--green-neon)}
+
+/* LIGHTBOX overlay */
+.cert-overlay{
+  position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,0.95);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(15px);
+}
+.cert-overlay.open{display:flex}
+.cert-card{
+  background:linear-gradient(135deg,#0a1f0a,#051525);
+  border:2px solid var(--green-neon);border-radius:24px;
+  padding:60px;text-align:center;max-width:550px;width:90%;
+  box-shadow:0 0 100px rgba(74,222,128,0.3);position:relative;
+}
+.cert-card h2{font-family:var(--font-mont);font-size:2rem;font-weight:900;color:var(--green-neon);margin-bottom:8px}
+.cert-card p{color:var(--gray-light);margin-bottom:6px;font-size:0.9rem}
+.cert-card .cert-name{font-size:1.5rem;font-weight:700;color:var(--white);margin:16px 0}
+.cert-close-btn{
+  position:absolute;top:16px;right:16px;width:36px;height:36px;
+  border-radius:50%;background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:1.2rem;color:#fff;border:1px solid rgba(255,255,255,0.2);
+}
+.cert-close-btn:hover{background:var(--green-mid)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .chart-row{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;grid-template-rows:auto auto;gap:0}
+  .tl-item:nth-child(odd) .tl-content{margin-right:0}
+  .tl-item:nth-child(even) .tl-content{margin-left:0;grid-column:1}
+  .tl-dot-wrap{display:none}
+  .timeline-line{display:none}
+  .sim-layout{grid-template-columns:1fr}
+  .ia-layout{grid-template-columns:1fr}
+  .dash-main{grid-template-columns:1fr}
+  .brasil-intro{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:center}
+}
+@media(max-width:600px){
+  section{padding:70px 1.2rem}
+  .hero-content{padding:80px 1.2rem 40px}
+  .ia-input-group{grid-template-columns:1fr}
+  .quiz-card{padding:28px 20px}
+  .hero-title{font-size:clamp(2.5rem,12vw,4rem)}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .nav-logo{font-size:1rem}
+  #a11y-fab{bottom:18px;left:14px}
+  #a11y-toggle{width:50px;height:50px;font-size:1.2rem}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ♿ ACCESSIBILITY FAB (WhatsApp style) -->
+<div id="a11y-fab" role="toolbar" aria-label="Ferramentas de acessibilidade">
+  <div id="a11y-options" aria-hidden="true">
+    <div class="a11y-opt">
+      <button class="a11y-opt-btn" onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro/escuro" id="a11y-theme-btn">🌙</button>
+      <span class="a11y-opt-label">Alternar tema</span>
+    </div>
+    <div class="a11y-opt">
+      <button class="a11y-opt-btn" onclick="toggleContrast()" title="Alto contraste" aria-label="Alto contraste">◑</button>
+      <span class="a11y-opt-label">Alto contraste</span>
+    </div>
+    <div class="a11y-opt">
+      <button class="a11y-opt-btn" onclick="changeFontSize(2)" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
+      <span class="a11y-opt-label">Aumentar fonte</span>
+    </div>
+    <div class="a11y-opt">
+      <button class="a11y-opt-btn" onclick="changeFontSize(-2)" title="Diminuir fonte" aria-label="Diminuir fonte">A−</button>
+      <span class="a11y-opt-label">Diminuir fonte</span>
+    </div>
+    <div class="a11y-opt">
+      <button class="a11y-opt-btn" onclick="readAloud()" title="Leitura em voz alta" aria-label="Leitura em voz alta" id="tts-btn">🔊</button>
+      <span class="a11y-opt-label">Ler em voz alta</span>
+    </div>
+  </div>
+  <button id="a11y-toggle" onclick="toggleA11yFab()" aria-expanded="false" aria-label="Abrir ferramentas de acessibilidade" title="Acessibilidade">
+    ♿
+  </button>
+</div>
+<div id="a11y-backdrop" onclick="closeA11yFab()" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Navegação principal">
+  <div class="nav-logo" onclick="scrollToTop()">🌱 AGRO EVOLUTION</div>
+  <div class="nav-links">
+    <a href="#hero" class="active" aria-label="Início">Início</a>
+    <a href="#timeline" aria-label="Evolução">Evolução</a>
+    <a href="#tecnologias" aria-label="Tecnologias">Tecnologias</a>
+    <a href="#dashboard" aria-label="Dashboard">Dashboard</a>
+    <a href="#simulador" aria-label="Simulador">Simulador</a>
+    <a href="#ia" aria-label="IA Agrícola">IA</a>
+    <a href="#quiz" aria-label="Quiz">Quiz</a>
+    <a href="#futuro" aria-label="Futuro 2050">Futuro 2050</a>
+    <a href="#fontes" class="nav-cta" aria-label="Fontes">Fontes</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" role="navigation">
+  <a href="#hero" onclick="closeMenu()">🏠 Início</a>
+  <a href="#desafio" onclick="closeMenu()">🌍 Desafio Global</a>
+  <a href="#timeline" onclick="closeMenu()">📅 Evolução</a>
+  <a href="#galeria" onclick="closeMenu()">📸 Galeria</a>
+  <a href="#tecnologias" onclick="closeMenu()">💡 Tecnologias</a>
+  <a href="#dashboard" onclick="closeMenu()">📊 Dashboard</a>
+  <a href="#simulador" onclick="closeMenu()">🔬 Simulador</a>
+  <a href="#ia" onclick="closeMenu()">🤖 IA Agrícola</a>
+  <a href="#brasil" onclick="closeMenu()">🇧🇷 Agro Brasil</a>
+  <a href="#quiz" onclick="closeMenu()">🎮 Quiz</a>
+  <a href="#sustentabilidade" onclick="closeMenu()">♻️ Sustentabilidade</a>
+  <a href="#futuro" onclick="closeMenu()">🚀 Futuro 2050</a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem">
+  <div class="lightbox-close" onclick="closeLightbox()" aria-label="Fechar">✕</div>
+  <img id="lightbox-img" src="" alt="Imagem ampliada"/>
+</div>
+
+<!-- CERTIFICATE OVERLAY -->
+<div class="cert-overlay" id="cert-overlay" role="dialog" aria-modal="true">
+  <div class="cert-card">
+    <div class="cert-close-btn" onclick="closeCert()" aria-label="Fechar certificado">✕</div>
+    <div style="font-size:3rem;margin-bottom:16px">🏆</div>
+    <h2>CERTIFICADO</h2>
+    <p>AGRO EVOLUTION — Agrinho 2026</p>
+    <p style="margin-top:8px;font-size:0.8rem;">Concedido a:</p>
+    <div class="cert-name">Explorador(a) do Agro</div>
+    <p style="color:var(--green-neon);font-weight:700;margin-bottom:16px" id="cert-score-label"></p>
+    <p style="font-size:0.8rem;color:var(--gray-light);line-height:1.6">
+      Por completar o Quiz AGRO EVOLUTION e demonstrar conhecimento sobre tecnologia agrícola, sustentabilidade e inovação no campo.
+    </p>
+    <p style="margin-top:20px;font-size:0.75rem;color:var(--gray-light)">Mel Luize | Agrinho 2026 | Paraná – Brasil</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 01 — HERO -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="hero" aria-label="Início">
+  <!-- Vídeo cinematográfico de fundo (iStock) -->
+  <video
+    class="hero-video"
+    autoplay muted loop playsinline
+    preload="auto"
+    aria-hidden="true"
+    poster="https://images.pexels.com/photos/34182315/pexels-photo-34182315.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1080&w=1920"
+  >
+    <!-- Vídeo iStock fornecido pelo usuário -->
+    <source src="istockphoto-1988605262-640_adpp_is.mp4" type="video/mp4"/>
+    <!-- Fallback de alta qualidade Pexels se o arquivo local não existir -->
+    <source src="https://videos.pexels.com/video-files/6156337/6156337-hd_1920_1080_24fps.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-video-fallback" id="hero-fallback" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="hero-cinema-bar" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>AGRINHO 2026 · MEL LUIZE</div>
+    <h1 class="hero-title">
+      <span class="t1">AGRO<br/>EVOLUTION</span>
+      <span class="t2">Da Agricultura 1.0 à Agricultura 5.0</span>
+    </h1>
+    <p class="hero-sub">Descubra como a inovação transformou o campo e está construindo um futuro sustentável para alimentar 8 bilhões de pessoas no planeta.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.querySelector('#timeline').scrollIntoView({behavior:'smooth'})">🌾 Explorar Evolução</button>
+      <button class="btn-outline" onclick="document.querySelector('#tecnologias').scrollIntoView({behavior:'smooth'})">⚡ Ver Tecnologias</button>
+      <button class="btn-tech" onclick="document.querySelector('#simulador').scrollIntoView({behavior:'smooth'})">🔬 Simular Futuro</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat reveal">
+        <div class="stat-num" data-target="8" data-suffix="B+">0</div>
+        <div class="stat-label">Habitantes no planeta precisam de alimentação</div>
+      </div>
+      <div class="hero-stat reveal">
+        <div class="stat-num" data-target="70" data-suffix="%+">0%</div>
+        <div class="stat-label">Aumento na demanda alimentar até 2050 (FAO)</div>
+      </div>
+      <div class="hero-stat reveal">
+        <div class="stat-num" data-target="90" data-suffix="%">0%</div>
+        <div class="stat-label">Precisão com IA na detecção de pragas</div>
+      </div>
+      <div class="hero-stat reveal">
+        <div class="stat-num" data-target="60" data-suffix="%">0%</div>
+        <div class="stat-label">Economia hídrica com irrigação inteligente</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true">
+    <span>Role para baixo</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 02 — DESAFIO GLOBAL -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="desafio" aria-label="O Desafio Global">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">O PROBLEMA MUNDIAL</div>
+      <h2 class="section-title">O <span class="gradient-text">Desafio</span> da Humanidade</h2>
+      <p class="section-sub">A população cresce, o clima muda e os recursos naturais diminuem. A agricultura precisa evoluir para garantir alimentos a todos sem destruir o planeta.</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">🌍</div>
+        <h3>Crescimento Populacional</h3>
+        <p>A população mundial atingiu 8 bilhões em 2022 e chegará a 9,7 bilhões até 2050, segundo a ONU. Isso exige 70% mais alimentos em menos de 30 anos.</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" data-width="80"></div></div>
+      </div>
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">🌡️</div>
+        <h3>Mudanças Climáticas</h3>
+        <p>O aquecimento global afeta diretamente a produção agrícola. Secas, enchentes e eventos extremos estão se tornando mais frequentes e intensos, ameaçando colheitas ao redor do mundo.</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">💧</div>
+        <h3>Escassez de Água</h3>
+        <p>70% da água doce do planeta é usada na agricultura. Com a escassez crescente, é essencial usar tecnologias de irrigação inteligente para economizar até 60% dos recursos hídricos.</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" data-width="70"></div></div>
+      </div>
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">🌳</div>
+        <h3>Preservação Ambiental</h3>
+        <p>A expansão agrícola é uma das principais causas de desmatamento. A agricultura inteligente permite produzir mais em áreas já exploradas, reduzindo a pressão sobre florestas nativas.</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" data-width="65"></div></div>
+      </div>
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">🍽️</div>
+        <h3>Segurança Alimentar</h3>
+        <p>Cerca de 735 milhões de pessoas vivem em situação de insegurança alimentar (FAO, 2023). Garantir alimentação de qualidade para todos é um dos maiores desafios da civilização moderna.</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">🔬</div>
+        <h3>Inovação como Solução</h3>
+        <p>A tecnologia é a resposta. Com IA, IoT, drones e agricultura de precisão, é possível produzir mais com menos impacto ambiental, tornando a agricultura sustentável e eficiente.</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" data-width="90"></div></div>
+      </div>
+    </div>
+    <div class="chart-row reveal" style="margin-top:60px">
+      <div class="chart-visual">
+        <div class="chart-title">📈 Projeção de Demanda Alimentar Global</div>
+        <div class="bar-chart-item">
+          <div class="bar-label"><span>Cereais</span><span>+56%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="56"></div></div>
+        </div>
+        <div class="bar-chart-item">
+          <div class="bar-label"><span>Carnes</span><span>+73%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="73"></div></div>
+        </div>
+        <div class="bar-chart-item">
+          <div class="bar-label"><span>Laticínios</span><span>+58%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="58"></div></div>
+        </div>
+        <div class="bar-chart-item">
+          <div class="bar-label"><span>Frutas e Hortaliças</span><span>+45%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="45"></div></div>
+        </div>
+        <div class="bar-chart-item">
+          <div class="bar-label"><span>Oleaginosas</span><span>+80%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+        </div>
+        <p style="font-size:0.7rem;color:var(--gray-light);margin-top:16px">Fonte: FAO, 2023 — projeção até 2050</p>
+      </div>
+      <div class="stats-large">
+        <div class="stat-large-item">
+          <div class="stat-large-num" data-target="735" data-suffix="M">0</div>
+          <div class="stat-large-desc"><h4>Pessoas em insegurança alimentar</h4><p>Segundo FAO/ONU (2023)</p></div>
+        </div>
+        <div class="stat-large-item">
+          <div class="stat-large-num" data-target="30" data-suffix="%">0%</div>
+          <div class="stat-large-desc"><h4>Dos alimentos produzidos são desperdiçados</h4><p>Fonte: PNUMA/FAO</p></div>
+        </div>
+        <div class="stat-large-item">
+          <div class="stat-large-num" data-target="24" data-suffix="B ha">0</div>
+          <div class="stat-large-desc"><h4>De terras agricultáveis no planeta</h4><p>Fonte: FAO/Banco Mundial</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 03 — TIMELINE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="timeline" aria-label="Linha do Tempo da Agricultura">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:60px">
+      <div class="section-tag">HISTÓRIA & EVOLUÇÃO</div>
+      <h2 class="section-title">A Jornada da <span class="gradient-text">Agricultura</span></h2>
+      <p class="section-sub" style="margin:0 auto">Da enxada ao robô autônomo. Veja como o campo evoluiu ao longo de milênios até chegar à era da Inteligência Artificial.</p>
+    </div>
+    <div class="timeline-container">
+      <div class="timeline-line" aria-hidden="true"></div>
+      <div class="timeline-items">
+
+        <!-- 1.0 -->
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <img src="https://images.pexels.com/photos/259280/pexels-photo-259280.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=250&w=600" alt="Agricultura Manual" class="tl-img" loading="lazy"/>
+            <div class="tl-era">Até 1900</div>
+            <h3>🌾 Agricultura 1.0</h3>
+            <p>A era do trabalho manual. Sem máquinas ou tecnologia, o ser humano dependia exclusivamente de sua força física e de animais para cultivar a terra. A produtividade era baixa e as colheitas eram vulneráveis às variações climáticas.</p>
+            <div class="tl-tags">
+              <span class="tl-tag">Trabalho Manual</span>
+              <span class="tl-tag">Tração Animal</span>
+              <span class="tl-tag">Ferramentas Simples</span>
+              <span class="tl-tag">Subsistência</span>
+            </div>
+          </div>
+          <div class="tl-dot-wrap"><div class="tl-dot">1.0</div></div>
+          <div></div>
+        </div>
+
+        <!-- 2.0 -->
+        <div class="tl-item reveal">
+          <div></div>
+          <div class="tl-dot-wrap"><div class="tl-dot" style="border-color:var(--gold);color:var(--gold);box-shadow:0 0 20px rgba(245,158,11,0.4)">2.0</div></div>
+          <div class="tl-content">
+            <img src="https://images.pexels.com/photos/33786999/pexels-photo-33786999.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=250&w=600" alt="Agricultura Mecanizada" class="tl-img" loading="lazy"/>
+            <div class="tl-era">1900 – 1970</div>
+            <h3>⚙️ Agricultura 2.0 — Revolução Verde</h3>
+            <p>A chegada dos tratores e da mecanização transformou o campo. A Revolução Verde introduziu fertilizantes químicos, pesticidas e sementes melhoradas, triplicando a produção mundial de alimentos e salvando milhões de vidas da fome.</p>
+            <div class="tl-tags">
+              <span class="tl-tag">Tratores</span>
+              <span class="tl-tag">Fertilizantes</span>
+              <span class="tl-tag">Mecanização</span>
+              <span class="tl-tag blue">Revolução Verde</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.0 -->
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <img src="https://images.pexels.com/photos/34182297/pexels-photo-34182297.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=250&w=600" alt="Agricultura de Precisão" class="tl-img" loading="lazy"/>
+            <div class="tl-era">1970 – 2000</div>
+            <h3>📡 Agricultura 3.0 — Precisão</h3>
+            <p>Com o surgimento do GPS agrícola e dos primeiros sensores, nasceu a Agricultura de Precisão. O produtor passou a tratar cada área do campo de forma diferente, aplicando insumos exatamente onde e quando necessário, reduzindo custos e impactos.</p>
+            <div class="tl-tags">
+              <span class="tl-tag">GPS Agrícola</span>
+              <span class="tl-tag">Sensores</span>
+              <span class="tl-tag blue">Agricultura de Precisão</span>
+              <span class="tl-tag">Mapeamento</span>
+            </div>
+          </div>
+          <div class="tl-dot-wrap"><div class="tl-dot" style="border-color:var(--blue-tech);color:var(--blue-neon);box-shadow:0 0 20px rgba(14,165,233,0.4)">3.0</div></div>
+          <div></div>
+        </div>
+
+        <!-- 4.0 -->
+        <div class="tl-item reveal">
+          <div></div>
+          <div class="tl-dot-wrap"><div class="tl-dot" style="border-color:#a855f7;color:#c084fc;box-shadow:0 0 20px rgba(168,85,247,0.4)">4.0</div></div>
+          <div class="tl-content">
+            <img src="https://images.pexels.com/photos/34182315/pexels-photo-34182315.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=250&w=600" alt="Drones Agrícolas" class="tl-img" loading="lazy"/>
+            <div class="tl-era">2000 – 2020</div>
+            <h3>🚁 Agricultura 4.0 — Era Digital</h3>
+            <p>A Internet das Coisas (IoT), Big Data, drones e satélites conectaram o campo à nuvem. Dados em tempo real permitem decisões instantâneas. Plataformas digitais conectam toda a cadeia produtiva, do produtor ao consumidor.</p>
+            <div class="tl-tags">
+              <span class="tl-tag blue">IoT</span>
+              <span class="tl-tag">Drones</span>
+              <span class="tl-tag blue">Big Data</span>
+              <span class="tl-tag">Satélites</span>
+              <span class="tl-tag">Nuvem</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.0 -->
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <img src="https://images.pexels.com/photos/34182412/pexels-photo-34182412.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=250&w=600" alt="Agricultura 5.0 IA" class="tl-img" loading="lazy"/>
+            <div class="tl-era">2020 – PRESENTE E FUTURO</div>
+            <h3>🤖 Agricultura 5.0 — Inteligência Total</h3>
+            <p>A era da Inteligência Artificial aplicada ao campo. Robôs autônomos colhem, plantam e monitoram lavouras 24h por dia. Machine Learning prevê pragas antes que apareçam. Blockchain garante rastreabilidade total dos alimentos. CRISPR cria plantas mais resistentes e nutritivas. A agricultura regenerativa restaura o que foi degradado.</p>
+            <div class="tl-tags">
+              <span class="tl-tag blue">Inteligência Artificial</span>
+              <span class="tl-tag">Machine Learning</span>
+              <span class="tl-tag blue">Blockchain</span>
+              <span class="tl-tag">Robótica</span>
+              <span class="tl-tag blue">CRISPR</span>
+              <span class="tl-tag">Regenerativa</span>
+            </div>
+          </div>
+          <div class="tl-dot-wrap"><div class="tl-dot" style="border-color:var(--green-neon);background:rgba(74,222,128,0.15);animation:pulse-dot 2s infinite">5.0</div></div>
+          <div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 04 — GALERIA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="galeria" aria-label="Galeria Multimídia">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">GALERIA MULTIMÍDIA</div>
+      <h2 class="section-title">O <span class="gradient-text">Agro</span> em Imagens</h2>
+      <p class="section-sub">Visualize a tecnologia que está transformando o campo brasileiro e mundial.</p>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active" onclick="filterGallery('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="filterGallery('drone',this)">Drones</button>
+      <button class="filter-btn" onclick="filterGallery('colheita',this)">Colheita</button>
+      <button class="filter-btn" onclick="filterGallery('energia',this)">Energia</button>
+      <button class="filter-btn" onclick="filterGallery('irrigacao',this)">Irrigação</button>
+    </div>
+    <div class="gallery-grid reveal" id="gallery-grid">
+      <div class="gallery-item" data-cat="drone" onclick="openLightbox('https://images.pexels.com/photos/34182315/pexels-photo-34182315.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Drone Agrícola sobre Lavoura')">
+        <img src="https://images.pexels.com/photos/34182315/pexels-photo-34182315.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Drone agrícola sobrevoando campo verde" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Drone Agrícola</h4><p>Monitoramento aéreo de precisão</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="drone" onclick="openLightbox('https://images.pexels.com/photos/34182412/pexels-photo-34182412.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Frota de Drones Agrícolas')">
+        <img src="https://images.pexels.com/photos/34182412/pexels-photo-34182412.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Frota de drones agrícolas no campo" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Frota de Drones</h4><p>Agricultura 4.0 em operação</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="drone" onclick="openLightbox('https://images.pexels.com/photos/34182367/pexels-photo-34182367.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Drone Pulverizando Lavoura')">
+        <img src="https://images.pexels.com/photos/34182367/pexels-photo-34182367.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Drone pulverizando lavoura" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Pulverização Inteligente</h4><p>Aplicação precisa de defensivos</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="colheita" onclick="openLightbox('https://images.pexels.com/photos/26256446/pexels-photo-26256446.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Colheitadeira Moderna')">
+        <img src="https://images.pexels.com/photos/26256446/pexels-photo-26256446.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Colheitadeira moderna em campo de trigo" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Colheitadeira Moderna</h4><p>Mecanização de alta eficiência</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="colheita" onclick="openLightbox('https://images.pexels.com/photos/33787003/pexels-photo-33787003.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Vista Aérea de Colheita')">
+        <img src="https://images.pexels.com/photos/33787003/pexels-photo-33787003.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Vista aérea de colheita com tratores" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Colheita Vista de Cima</h4><p>Frota integrada de máquinas</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="irrigacao" onclick="openLightbox('https://images.pexels.com/photos/34182297/pexels-photo-34182297.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Sistema de Irrigação Inteligente')">
+        <img src="https://images.pexels.com/photos/34182297/pexels-photo-34182297.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Sistema de irrigação no campo" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Irrigação Inteligente</h4><p>Economia de até 60% de água</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="energia" onclick="openLightbox('https://images.pexels.com/photos/34401311/pexels-photo-34401311.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Fazenda Sustentável com Solar e Eólica')">
+        <img src="https://images.pexels.com/photos/34401311/pexels-photo-34401311.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Fazenda sustentável com energia solar e eólica" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Fazenda Sustentável</h4><p>Solar + Eólica integrados</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="energia" onclick="openLightbox('https://images.pexels.com/photos/35105457/pexels-photo-35105457.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Parque Solar Agrícola')">
+        <img src="https://images.pexels.com/photos/35105457/pexels-photo-35105457.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Parque solar e eólico em campo aberto" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Energia Limpa no Campo</h4><p>Matriz 100% renovável</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+      <div class="gallery-item" data-cat="drone" onclick="openLightbox('https://images.pexels.com/photos/34182409/pexels-photo-34182409.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600','Operador de Drone no Campo')">
+        <img src="https://images.pexels.com/photos/34182409/pexels-photo-34182409.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Agricultor operando drone de precisão" loading="lazy"/>
+        <div class="gallery-overlay"><h4>Operador de Drone</h4><p>Agricultor do futuro</p></div>
+        <div class="gallery-zoom">🔍</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 05 — TECNOLOGIAS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="tecnologias" aria-label="Tecnologias do Futuro">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">INOVAÇÃO TECNOLÓGICA</div>
+      <h2 class="section-title">Tecnologias que <span class="gradient-text">Transformam</span> o Campo</h2>
+      <p class="section-sub" style="margin:0 auto">Conheça cada uma das ferramentas que estão revolucionando a agricultura mundial na era 5.0.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🚁</div>
+        <h3>Drones Agrícolas</h3>
+        <p>Veículos aéreos não tripulados equipados com câmeras multiespectrais, termais e sensores que mapeiam lavouras com resolução centimétrica, identificando problemas invisíveis ao olho humano.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Mapeamento em minutos, não dias</span>
+          <span class="tech-benefit">Redução de 40% no uso de agroquímicos</span>
+          <span class="tech-benefit">Detecção precoce de doenças e pragas</span>
+          <span class="tech-benefit">Economia de combustível e mão de obra</span>
+        </div>
+        <div class="tech-impact">🌿 Impacto: -40% agroquímicos</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🤖</div>
+        <h3>Inteligência Artificial</h3>
+        <p>Algoritmos de aprendizado profundo analisam milhões de dados agronômicos — clima, solo, imagens satelitais — para gerar recomendações personalizadas que maximizam produção e minimizam riscos.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Previsão de safras com 90%+ de precisão</span>
+          <span class="tech-benefit">Diagnóstico automático de doenças</span>
+          <span class="tech-benefit">Otimização de rotas de colheita</span>
+          <span class="tech-benefit">Análise de mais de 200 variáveis simultâneas</span>
+        </div>
+        <div class="tech-impact">⚡ Impacto: +30% produtividade</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">📡</div>
+        <h3>Sensores IoT</h3>
+        <p>Rede de sensores instalados no solo e nas plantas que monitoram temperatura, umidade, pH, nutrientes e microorganismos em tempo real, enviando dados continuamente para a nuvem.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Monitoramento 24/7 sem intervenção humana</span>
+          <span class="tech-benefit">Irrigação automática baseada em dados reais</span>
+          <span class="tech-benefit">Alerta imediato de condições críticas</span>
+          <span class="tech-benefit">Economia de 60% em água</span>
+        </div>
+        <div class="tech-impact">💧 Impacto: -60% consumo de água</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🛰️</div>
+        <h3>Satélites Agrícolas</h3>
+        <p>Constelações de satélites como o Landsat (NASA), Sentinel (ESA) e satélites privados monitoram todas as lavouras do planeta com imagens de alta resolução, detectando estresses vegetativos antes da perda da produção.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Cobertura de milhões de hectares por dia</span>
+          <span class="tech-benefit">Índice NDVI para saúde das plantas</span>
+          <span class="tech-benefit">Previsão climática hiperlocalizada</span>
+          <span class="tech-benefit">Monitoramento de desmatamento ilegal</span>
+        </div>
+        <div class="tech-impact">🌍 Impacto: 100% da área monitorada</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">📊</div>
+        <h3>Big Data Agrícola</h3>
+        <p>Plataformas que processam petabytes de dados históricos de clima, produção, mercado e solo para identificar padrões invisíveis e gerar insights estratégicos para o agronegócio.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Análise de 10 anos de dados em segundos</span>
+          <span class="tech-benefit">Previsão de preços de commodities</span>
+          <span class="tech-benefit">Otimização da cadeia de suprimentos</span>
+          <span class="tech-benefit">Redução de perdas pós-colheita</span>
+        </div>
+        <div class="tech-impact">📈 Impacto: +25% margem do produtor</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🔗</div>
+        <h3>Blockchain Alimentar</h3>
+        <p>Tecnologia de registro distribuído que garante rastreabilidade completa dos alimentos — do campo à mesa. Cada etapa da produção é registrada de forma imutável, garantindo segurança, qualidade e confiança.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Rastreabilidade total do produto</span>
+          <span class="tech-benefit">Combate à fraude alimentar</span>
+          <span class="tech-benefit">Certificação orgânica transparente</span>
+          <span class="tech-benefit">Contratos inteligentes automáticos</span>
+        </div>
+        <div class="tech-impact">🔒 Impacto: 100% rastreabilidade</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">⚡</div>
+        <h3>Energia Solar Agrovoltaica</h3>
+        <p>Painéis solares instalados acima das lavouras geram energia limpa enquanto as plantas crescem abaixo. A combinação reduz a evaporação de água, protege as culturas do excesso de sol e gera renda adicional ao produtor.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Energia 100% limpa e renovável</span>
+          <span class="tech-benefit">Redução de 30% na evapotranspiração</span>
+          <span class="tech-benefit">Receita extra para o produtor</span>
+          <span class="tech-benefit">Zero emissões de carbono</span>
+        </div>
+        <div class="tech-impact">☀️ Impacto: Zero emissões</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🧬</div>
+        <h3>CRISPR na Agricultura</h3>
+        <p>A ferramenta de edição genética mais precisa da história permite criar culturas mais resistentes a pragas, secas e doenças, com maior valor nutricional, sem introduzir genes de outras espécies — respeitando a natureza.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Resistência superior a pragas e secas</span>
+          <span class="tech-benefit">Maior valor nutricional dos alimentos</span>
+          <span class="tech-benefit">Redução do uso de agrotóxicos</span>
+          <span class="tech-benefit">Adaptação às mudanças climáticas</span>
+        </div>
+        <div class="tech-impact">🧪 Impacto: +50% resistência a estresses</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🌱</div>
+        <h3>Bioinsumos</h3>
+        <p>Produtos de origem biológica — microrganismos benéficos, extratos vegetais, feromônios — que substituem agroquímicos sintéticos. São seguros para o ambiente, para o produtor e para o consumidor final.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Substitui agroquímicos nocivos</span>
+          <span class="tech-benefit">Melhora a saúde do solo a longo prazo</span>
+          <span class="tech-benefit">Produto mais saudável ao consumidor</span>
+          <span class="tech-benefit">Mercado brasileiro em crescimento exponencial</span>
+        </div>
+        <div class="tech-impact">🌿 Impacto: -70% agroquímicos sintéticos</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🤖</div>
+        <h3>Robótica Agrícola</h3>
+        <p>Robôs autônomos realizam colheita, plantio, poda e controle de pragas com precisão milimétrica. Funcionam 24 horas por dia, 7 dias por semana, sem fadiga, nas condições mais adversas.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Operação 24/7 sem interrupções</span>
+          <span class="tech-benefit">Precisão milimétrica em cada operação</span>
+          <span class="tech-benefit">Redução de perdas na colheita</span>
+          <span class="tech-benefit">Trabalho em condições adversas</span>
+        </div>
+        <div class="tech-impact">🔧 Impacto: +40% eficiência operacional</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">🧠</div>
+        <h3>Machine Learning</h3>
+        <p>Sistemas que aprendem continuamente com os dados da fazenda, melhorando suas previsões a cada ciclo produtivo. Quanto mais dados, mais inteligente e preciso o sistema se torna.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Aprende e melhora com cada safra</span>
+          <span class="tech-benefit">Identifica padrões invisíveis ao humano</span>
+          <span class="tech-benefit">Recomendações cada vez mais precisas</span>
+          <span class="tech-benefit">Previsão de doenças com 3 semanas de antecedência</span>
+        </div>
+        <div class="tech-impact">🧠 Impacto: +35% assertividade nas decisões</div>
+      </div>
+      <div class="tech-card reveal" tabindex="0">
+        <div class="tech-icon">♻️</div>
+        <h3>Agricultura Regenerativa</h3>
+        <p>Sistema de produção que vai além da sustentabilidade — ele regenera o solo degradado, aumenta a biodiversidade, sequestra carbono da atmosfera e restaura ciclos naturais da Terra.</p>
+        <div class="tech-benefits">
+          <span class="tech-benefit">Restaura solos degradados</span>
+          <span class="tech-benefit">Sequestra carbono da atmosfera</span>
+          <span class="tech-benefit">Aumenta biodiversidade no campo</span>
+          <span class="tech-benefit">Produção de longo prazo sustentável</span>
+        </div>
+        <div class="tech-impact">🌍 Impacto: -CO₂ + biodiversidade</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 06 — DASHBOARD -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="dashboard" aria-label="Centro de Controle Agro 5.0">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">CENTRO DE CONTROLE</div>
+      <h2 class="section-title">Dashboard <span class="gradient-text">Agro 5.0</span></h2>
+      <p class="section-sub">Painel de monitoramento em tempo real de uma fazenda inteligente. Visualize todos os dados críticos da operação agrícola.</p>
+    </div>
+    <div class="dash-grid reveal" style="margin-top:48px">
+      <div class="dash-kpi">
+        <div class="kpi-icon">🌡️</div>
+        <div class="kpi-val" id="temp-val">28°C</div>
+        <div class="kpi-label">Temperatura</div>
+        <div class="kpi-status">✓ Normal</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="kpi-icon">💧</div>
+        <div class="kpi-val" id="umid-val">72%</div>
+        <div class="kpi-label">Umidade do Solo</div>
+        <div class="kpi-status">✓ Ótima</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="kpi-icon">🌬️</div>
+        <div class="kpi-val" id="vento-val">12 km/h</div>
+        <div class="kpi-label">Velocidade do Vento</div>
+        <div class="kpi-status">✓ Favorável</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="kpi-icon">🌱</div>
+        <div class="kpi-val" id="solo-val">pH 6.4</div>
+        <div class="kpi-label">Qualidade do Solo</div>
+        <div class="kpi-status">✓ Ideal</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-val" id="solar-val">4.2 kWh</div>
+        <div class="kpi-label">Energia Solar Gerada</div>
+        <div class="kpi-status">✓ Alto</div>
+      </div>
+      <div class="dash-kpi">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-val" id="prod-val">98%</div>
+        <div class="kpi-label">Produtividade</div>
+        <div class="kpi-status" style="background:rgba(74,222,128,0.2);color:var(--green-neon)">🔥 Excelente</div>
+      </div>
+    </div>
+    <div class="dash-main reveal">
+      <div class="dash-chart-big">
+        <h3>📊 Produtividade Mensal (ton/ha)</h3>
+        <div class="mini-chart-wrap">
+          <div class="mini-chart" id="mini-chart">
+            <div class="mini-bar" style="height:0%" data-h="60" title="Jan: 3.2 ton/ha"></div>
+            <div class="mini-bar" style="height:0%;background:linear-gradient(180deg,var(--blue-neon),var(--blue-dark))" data-h="72" title="Fev: 3.8 ton/ha"></div>
+            <div class="mini-bar" style="height:0%" data-h="55" title="Mar: 2.9 ton/ha"></div>
+            <div class="mini-bar" style="height:0%;background:linear-gradient(180deg,var(--blue-neon),var(--blue-dark))" data-h="80" title="Abr: 4.2 ton/ha"></div>
+            <div class="mini-bar" style="height:0%" data-h="90" title="Mai: 4.8 ton/ha"></div>
+            <div class="mini-bar" style="height:0%;background:linear-gradient(180deg,var(--blue-neon),var(--blue-dark))" data-h="85" title="Jun: 4.5 ton/ha"></div>
+            <div class="mini-bar" style="height:0%" data-h="95" title="Jul: 5.0 ton/ha"></div>
+            <div class="mini-bar" style="height:0%;background:linear-gradient(180deg,var(--blue-neon),var(--blue-dark))" data-h="88" title="Ago: 4.6 ton/ha"></div>
+            <div class="mini-bar" style="height:0%" data-h="78" title="Set: 4.1 ton/ha"></div>
+            <div class="mini-bar" style="height:0%;background:linear-gradient(180deg,var(--blue-neon),var(--blue-dark))" data-h="92" title="Out: 4.9 ton/ha"></div>
+            <div class="mini-bar" style="height:0%" data-h="100" title="Nov: 5.3 ton/ha"></div>
+            <div class="mini-bar" style="height:0%;background:linear-gradient(180deg,var(--gold),#92400e)" data-h="98" title="Dez: 5.2 ton/ha"></div>
+          </div>
+          <div class="mini-chart-labels">
+            <span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span>
+            <span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span>
+            <span>Set</span><span>Out</span><span>Nov</span><span>Dez</span>
+          </div>
+        </div>
+        <div class="sensor-list" style="margin-top:24px">
+          <div class="sensor-item"><span style="display:flex;align-items:center"><div class="sensor-dot green"></div>Drone #01</span><span class="sensor-val">🔴 Em operação — Setor A</span></div>
+          <div class="sensor-item"><span style="display:flex;align-items:center"><div class="sensor-dot green"></div>Drone #02</span><span class="sensor-val">🟡 Retornando — Setor B</span></div>
+          <div class="sensor-item"><span style="display:flex;align-items:center"><div class="sensor-dot blue"></div>Sensor IoT #14</span><span class="sensor-val">✅ Online — Umidade: 68%</span></div>
+          <div class="sensor-item"><span style="display:flex;align-items:center"><div class="sensor-dot gold"></div>Sistema de Irrigação</span><span class="sensor-val">💧 Automático — Ativo</span></div>
+        </div>
+      </div>
+      <div class="dash-side">
+        <div class="dash-ring-card">
+          <div class="ring-label">Eficiência Hídrica</div>
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Eficiência hídrica: 78%">
+            <circle class="ring-track" cx="50" cy="50" r="45"/>
+            <circle class="ring-fill" cx="50" cy="50" r="45" stroke="url(#ring-grad1)" stroke-dashoffset="283" id="ring1" transform="rotate(-90 50 50)"/>
+            <defs><linearGradient id="ring-grad1" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+            <text class="ring-text" x="50" y="47" text-anchor="middle">78%</text>
+            <text class="ring-sub" x="50" y="58" text-anchor="middle">Economia</text>
+          </svg>
+        </div>
+        <div class="dash-ring-card">
+          <div class="ring-label">Energia Renovável</div>
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Energia renovável: 92%">
+            <circle class="ring-track" cx="50" cy="50" r="45"/>
+            <circle class="ring-fill" cx="50" cy="50" r="45" stroke="#f59e0b" stroke-dashoffset="283" id="ring2" transform="rotate(-90 50 50)"/>
+            <text class="ring-text" x="50" y="47" text-anchor="middle">92%</text>
+            <text class="ring-sub" x="50" y="58" text-anchor="middle">Solar</text>
+          </svg>
+        </div>
+        <div class="dash-ring-card">
+          <div class="ring-label">Redução de CO₂</div>
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-label="Redução de CO2: 65%">
+            <circle class="ring-track" cx="50" cy="50" r="45"/>
+            <circle class="ring-fill" cx="50" cy="50" r="45" stroke="#4ade80" stroke-dashoffset="283" id="ring3" transform="rotate(-90 50 50)"/>
+            <text class="ring-text" x="50" y="47" text-anchor="middle">65%</text>
+            <text class="ring-sub" x="50" y="58" text-anchor="middle">Reduzido</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 07 — SIMULADOR -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="simulador" aria-label="Simulador de Fazenda Inteligente">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">SIMULADOR INTERATIVO</div>
+      <h2 class="section-title">Simule sua <span class="gradient-text">Fazenda Inteligente</span></h2>
+      <p class="section-sub" style="margin:0 auto">Insira os dados da sua propriedade e veja o impacto das tecnologias agrícolas na produtividade e sustentabilidade.</p>
+    </div>
+    <div class="sim-layout reveal">
+      <div class="sim-form">
+        <h3>⚙️ Parâmetros da Fazenda</h3>
+        <div class="form-group">
+          <label for="area">Área Plantada (hectares)</label>
+          <input type="range" id="area" min="10" max="10000" value="500" oninput="updateSim()"/>
+          <div class="range-val" id="area-val">500 ha</div>
+        </div>
+        <div class="form-group">
+          <label for="agua">Consumo Atual de Água (m³/ha/ano)</label>
+          <input type="range" id="agua" min="500" max="5000" value="2000" oninput="updateSim()"/>
+          <div class="range-val" id="agua-val">2.000 m³/ha</div>
+        </div>
+        <div class="form-group">
+          <label for="producao">Produção Atual (sacas/ha)</label>
+          <input type="range" id="producao" min="20" max="120" value="55" oninput="updateSim()"/>
+          <div class="range-val" id="producao-val">55 sc/ha</div>
+        </div>
+        <div class="form-group">
+          <label for="sensores">Número de Sensores IoT</label>
+          <input type="range" id="sensores" min="0" max="200" value="50" oninput="updateSim()"/>
+          <div class="range-val" id="sensores-val">50 sensores</div>
+        </div>
+        <div class="form-group">
+          <label for="solar">Cobertura de Energia Solar (%)</label>
+          <input type="range" id="solar" min="0" max="100" value="40" oninput="updateSim()"/>
+          <div class="range-val" id="solar-val">40%</div>
+        </div>
+        <div class="form-group">
+          <label for="tecnologia">Nível de Tecnologia</label>
+          <select id="tecnologia" onchange="updateSim()">
+            <option value="1">Agricultura 1.0 — Manual</option>
+            <option value="2">Agricultura 2.0 — Mecanizada</option>
+            <option value="3">Agricultura 3.0 — Precisão</option>
+            <option value="4" selected>Agricultura 4.0 — Digital</option>
+            <option value="5">Agricultura 5.0 — IA Total</option>
+          </select>
+        </div>
+        <button class="sim-btn" onclick="runSimulation()">🚀 Calcular Impacto</button>
+      </div>
+      <div class="sim-results" id="sim-results">
+        <h3>📊 Resultados da Simulação</h3>
+        <div class="result-item">
+          <div class="result-header"><span class="result-label">💧 Economia Hídrica</span><span class="result-value" id="r-agua">—</span></div>
+          <div class="result-bar"><div class="result-bar-fill" id="rb-agua"></div></div>
+        </div>
+        <div class="result-item">
+          <div class="result-header"><span class="result-label">🌿 Redução de Carbono</span><span class="result-value" id="r-carbon">—</span></div>
+          <div class="result-bar"><div class="result-bar-fill" id="rb-carbon" style="background:linear-gradient(90deg,#22c55e,#4ade80)"></div></div>
+        </div>
+        <div class="result-item">
+          <div class="result-header"><span class="result-label">📈 Aumento de Produtividade</span><span class="result-value" id="r-prod">—</span></div>
+          <div class="result-bar"><div class="result-bar-fill" id="rb-prod" style="background:linear-gradient(90deg,var(--blue-dark),var(--blue-neon))"></div></div>
+        </div>
+        <div class="result-item">
+          <div class="result-header"><span class="result-label">⚡ Eficiência Energética</span><span class="result-value" id="r-energy">—</span></div>
+          <div class="result-bar"><div class="result-bar-fill" id="rb-energy" style="background:linear-gradient(90deg,#92400e,var(--gold))"></div></div>
+        </div>
+        <div class="result-item">
+          <div class="result-header"><span class="result-label">🌍 Impacto Ambiental</span><span class="result-value" id="r-impact">—</span></div>
+          <div class="result-bar"><div class="result-bar-fill" id="rb-impact" style="background:linear-gradient(90deg,#0c4a6e,var(--blue-neon))"></div></div>
+        </div>
+        <div class="esg-score">
+          <div class="esg-num" id="esg-score">—</div>
+          <div class="esg-label">Índice ESG Agrícola</div>
+          <p id="esg-msg" style="font-size:0.8rem;color:var(--gray-light);margin-top:8px">Execute a simulação para ver seu score</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 08 — LABORATÓRIO DE IA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="ia" aria-label="Laboratório de Inteligência Artificial">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">INTELIGÊNCIA ARTIFICIAL</div>
+      <h2 class="section-title">Laboratório de <span class="gradient-text">IA Agrícola</span></h2>
+      <p class="section-sub" style="margin:0 auto">Configure os parâmetros da lavoura e a IA irá analisar, diagnosticar e gerar recomendações precisas em tempo real.</p>
+    </div>
+    <div class="ia-layout reveal">
+      <div class="ia-terminal" role="log" aria-label="Terminal de IA Agrícola" aria-live="polite">
+        <div class="ia-terminal-header">
+          <div class="ia-dot"></div><div class="ia-dot"></div><div class="ia-dot"></div>
+          <div class="ia-terminal-title">AGRO AI v5.0 — Centro de Comando Agrícola</div>
+        </div>
+        <div class="ia-terminal-body" id="ia-body">
+          <div class="ia-line cmd">$ AGRO_AI --init --model=agriculture-5.0</div>
+          <div class="ia-line out">✓ Sistema AGRO AI v5.0 inicializado</div>
+          <div class="ia-line out">✓ Conectado a 847 sensores IoT</div>
+          <div class="ia-line out">✓ Satélite Sentinel-2 sincronizado</div>
+          <div class="ia-line out">✓ Modelos de ML carregados (23 algoritmos)</div>
+          <div class="ia-line info">▶ Aguardando parâmetros de entrada...</div>
+          <div class="ia-line">&nbsp;</div>
+          <div class="ia-line cmd">$ Configure os parâmetros e clique em "Analisar com IA"</div>
+          <div class="ia-line"><span class="ia-cursor"></span></div>
+        </div>
+      </div>
+      <div class="ia-controls">
+        <h3>🔬 Parâmetros de Análise</h3>
+        <div class="ia-input-group">
+          <div class="ia-field">
+            <label>Tipo de Solo</label>
+            <select id="ia-solo">
+              <option>Latossolo Vermelho</option>
+              <option>Argissolo</option>
+              <option>Nitossolo</option>
+              <option>Cambissolo</option>
+              <option>Gleissolo</option>
+            </select>
+          </div>
+          <div class="ia-field">
+            <label>Cultura</label>
+            <select id="ia-cultura">
+              <option>Soja</option>
+              <option>Milho</option>
+              <option>Cana-de-açúcar</option>
+              <option>Café</option>
+              <option>Algodão</option>
+              <option>Trigo</option>
+            </select>
+          </div>
+          <div class="ia-field">
+            <label>Umidade do Solo (%)</label>
+            <input type="number" id="ia-umid" value="65" min="0" max="100"/>
+          </div>
+          <div class="ia-field">
+            <label>Temperatura (°C)</label>
+            <input type="number" id="ia-temp" value="26" min="-5" max="50"/>
+          </div>
+          <div class="ia-field">
+            <label>pH do Solo</label>
+            <input type="number" id="ia-ph" value="6.2" min="4" max="9" step="0.1"/>
+          </div>
+          <div class="ia-field">
+            <label>Pressão de Pragas</label>
+            <select id="ia-pragas">
+              <option>Nenhuma</option>
+              <option>Baixa</option>
+              <option>Moderada</option>
+              <option>Alta</option>
+              <option>Crítica</option>
+            </select>
+          </div>
+        </div>
+        <button class="ia-run-btn" onclick="runAI()">🤖 Analisar com IA</button>
+        <div class="ia-alerts" id="ia-alerts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 09 — AGRO BRASIL -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="brasil" aria-label="Agro Brasil">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">BRASIL POTÊNCIA AGRÍCOLA</div>
+      <h2 class="section-title">🇧🇷 O <span class="gradient-text">Agro Brasil</span></h2>
+    </div>
+    <div class="brasil-intro reveal">
+      <div>
+        <h3>Como o Brasil se tornou a fazenda do mundo</h3>
+        <p>O Brasil é hoje um dos maiores produtores e exportadores de alimentos do planeta. Essa transformação foi resultado de décadas de investimento em pesquisa científica, inovação tecnológica e adaptação de técnicas agrícolas às condições tropicais únicas do país.</p>
+        <p>A EMBRAPA — Empresa Brasileira de Pesquisa Agropecuária — teve papel fundamental ao transformar o Cerrado, antes considerado improdutivo, em uma das regiões mais produtivas do mundo.</p>
+        <p style="color:var(--green-neon);font-weight:600;font-size:1rem">O agronegócio brasileiro representa 24,8% do PIB nacional e emprega 21 milhões de pessoas.</p>
+      </div>
+      <div style="text-align:center">
+        <span class="brasil-num" data-target="26" data-suffix="%" id="b1">0%</span>
+        <span class="brasil-num-label">do PIB brasileiro vem do agronegócio</span>
+        <div style="margin-top:24px">
+          <span class="brasil-num" data-target="1" data-suffix="º" id="b2">0º</span>
+          <span class="brasil-num-label">maior exportador de soja, café e açúcar do mundo</span>
+        </div>
+      </div>
+    </div>
+    <div class="brasil-grid">
+      <div class="brasil-card reveal">
+        <div class="brasil-card-icon">🌿</div>
+        <h4>EMBRAPA</h4>
+        <p>Fundada em 1973, a EMBRAPA revolucionou a agricultura tropical. Desenvolveu mais de 9.000 tecnologias, produtos e processos que permitiram ao Brasil multiplicar sua produção sem expandir a área plantada.</p>
+      </div>
+      <div class="brasil-card reveal">
+        <div class="brasil-card-icon">🌾</div>
+        <h4>Cerrado Produtivo</h4>
+        <p>Através da calagem e adubação do solo ácido do Cerrado, pesquisadores brasileiros transformaram 2 milhões de km² em área de alta produtividade. Uma revolução sem precedentes na história agrícola mundial.</p>
+      </div>
+      <div class="brasil-card reveal">
+        <div class="brasil-card-icon">🔄</div>
+        <h4>Plantio Direto</h4>
+        <p>O Brasil é pioneiro mundial em plantio direto na palha. Adotado em mais de 35 milhões de hectares, esse sistema reduz a erosão, conserva a umidade do solo e sequestra carbono, sendo um modelo de sustentabilidade.</p>
+      </div>
+      <div class="brasil-card reveal">
+        <div class="brasil-card-icon">🌲</div>
+        <h4>ILPF — Integração Total</h4>
+        <p>O sistema de Integração Lavoura-Pecuária-Floresta (ILPF) é uma inovação brasileira que combina culturas, gado e árvores na mesma área, maximizando produtividade e restaurando ecossistemas simultaneamente.</p>
+      </div>
+      <div class="brasil-card reveal">
+        <div class="brasil-card-icon">🔬</div>
+        <h4>Agricultura Tropical</h4>
+        <p>O Brasil adaptou tecnologias globais ao clima tropical. Variedades de soja adaptadas ao cerrado, cultivares de café para altitudes específicas e técnicas de manejo únicas fazem do país referência em pesquisa agronômica tropical.</p>
+      </div>
+      <div class="brasil-card reveal">
+        <div class="brasil-card-icon">📡</div>
+        <h4>Agro de Precisão no Brasil</h4>
+        <p>O Brasil é o 3º maior mercado de agricultura de precisão do mundo, com mais de 5.000 máquinas agrícolas conectadas e uso crescente de satélites, drones e IA no campo, apoiados pelo FAEP, SENAR e IDR-Paraná.</p>
+      </div>
+    </div>
+    <!-- ── MAPA INTERATIVO DO BRASIL ── -->
+    <div class="brasil-map-section reveal">
+      <h3>🗺️ Regiões Agrícolas do Brasil</h3>
+      <p class="map-subtitle">Clique em uma região para ver dados reais de produção, cultura principal e índice de sustentabilidade</p>
+
+      <div class="map-layout">
+        <!-- SVG do mapa simplificado das 5 regiões -->
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa interativo das regiões agrícolas do Brasil">
+            <title>Mapa das regiões agrícolas do Brasil</title>
+            <defs>
+              <filter id="glow-norte"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="glow-nordeste"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+
+            <!-- REGIÃO NORTE -->
+            <path class="br-region norte" data-region="norte"
+              d="M 30 40 L 55 25 L 90 20 L 130 18 L 175 22 L 210 30 L 225 50 L 230 75 L 215 95 L 200 115 L 185 125 L 165 130 L 145 135 L 125 145 L 105 148 L 80 145 L 60 140 L 40 130 L 25 115 L 20 95 L 22 70 Z"
+              onclick="selectRegion('norte')" tabindex="0" role="button" aria-label="Região Norte — clique para ver dados"
+              onkeydown="if(event.key==='Enter'||event.key===' ')selectRegion('norte')"
+            />
+            <text class="map-region-label" x="122" y="82" pointer-events="none">Norte</text>
+
+            <!-- REGIÃO NORDESTE -->
+            <path class="br-region nordeste" data-region="nordeste"
+              d="M 210 30 L 250 22 L 290 25 L 320 38 L 345 55 L 360 75 L 365 95 L 355 115 L 335 130 L 310 145 L 285 155 L 260 158 L 240 150 L 225 135 L 215 120 L 215 95 L 225 75 L 225 50 Z"
+              onclick="selectRegion('nordeste')" tabindex="0" role="button" aria-label="Região Nordeste — clique para ver dados"
+              onkeydown="if(event.key==='Enter'||event.key===' ')selectRegion('nordeste')"
+            />
+            <text class="map-region-label" x="290" y="90" pointer-events="none">Nordeste</text>
+
+            <!-- REGIÃO CENTRO-OESTE -->
+            <path class="br-region co" data-region="co"
+              d="M 105 148 L 125 145 L 145 135 L 165 130 L 185 125 L 200 115 L 215 120 L 225 135 L 240 150 L 255 170 L 260 195 L 255 220 L 240 240 L 220 255 L 195 262 L 170 265 L 145 260 L 120 250 L 100 238 L 85 220 L 80 195 L 82 170 L 90 155 Z"
+              onclick="selectRegion('co')" tabindex="0" role="button" aria-label="Região Centro-Oeste — clique para ver dados"
+              onkeydown="if(event.key==='Enter'||event.key===' ')selectRegion('co')"
+            />
+            <text class="map-region-label" x="170" y="200" pointer-events="none">Centro-Oeste</text>
+
+            <!-- REGIÃO SUDESTE -->
+            <path class="br-region sudeste" data-region="sudeste"
+              d="M 170 265 L 195 262 L 220 255 L 240 240 L 255 220 L 268 235 L 278 258 L 282 282 L 275 305 L 258 322 L 238 332 L 215 335 L 192 330 L 172 318 L 158 300 L 152 278 L 155 258 Z"
+              onclick="selectRegion('sudeste')" tabindex="0" role="button" aria-label="Região Sudeste — clique para ver dados"
+              onkeydown="if(event.key==='Enter'||event.key===' ')selectRegion('sudeste')"
+            />
+            <text class="map-region-label" x="215" y="295" pointer-events="none">Sudeste</text>
+
+            <!-- REGIÃO SUL -->
+            <path class="br-region sul" data-region="sul"
+              d="M 155 258 L 172 318 L 192 330 L 215 335 L 215 358 L 205 380 L 188 400 L 168 415 L 148 422 L 128 418 L 110 405 L 98 388 L 92 368 L 95 345 L 105 325 L 118 308 L 132 295 L 145 278 Z"
+              onclick="selectRegion('sul')" tabindex="0" role="button" aria-label="Região Sul — clique para ver dados"
+              onkeydown="if(event.key==='Enter'||event.key===' ')selectRegion('sul')"
+            />
+            <text class="map-region-label" x="155" y="375" pointer-events="none">Sul</text>
+
+            <!-- Indicadores de clique nas regiões -->
+            <circle cx="122" cy="95" r="4" fill="rgba(56,189,248,0.6)" class="map-dot norte-dot" pointer-events="none"/>
+            <circle cx="290" cy="100" r="4" fill="rgba(245,158,11,0.6)" class="map-dot" pointer-events="none"/>
+            <circle cx="170" cy="210" r="4" fill="rgba(74,222,128,0.7)" class="map-dot" pointer-events="none"/>
+            <circle cx="215" cy="300" r="4" fill="rgba(192,132,252,0.6)" class="map-dot" pointer-events="none"/>
+            <circle cx="155" cy="375" r="4" fill="rgba(252,165,165,0.6)" class="map-dot" pointer-events="none"/>
+          </svg>
+
+          <!-- Legenda de cores -->
+          <div class="map-legend" aria-label="Legenda das regiões">
+            <div class="map-legend-item" onclick="selectRegion('norte')">
+              <div class="map-legend-dot" style="background:#38bdf8"></div>Norte
+            </div>
+            <div class="map-legend-item" onclick="selectRegion('nordeste')">
+              <div class="map-legend-dot" style="background:#f59e0b"></div>Nordeste
+            </div>
+            <div class="map-legend-item" onclick="selectRegion('co')">
+              <div class="map-legend-dot" style="background:#4ade80"></div>Centro-Oeste
+            </div>
+            <div class="map-legend-item" onclick="selectRegion('sudeste')">
+              <div class="map-legend-dot" style="background:#c084fc"></div>Sudeste
+            </div>
+            <div class="map-legend-item" onclick="selectRegion('sul')">
+              <div class="map-legend-dot" style="background:#fca5a5"></div>Sul
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de dados -->
+        <div class="map-data-panel" id="map-panel">
+          <!-- Estado padrão -->
+          <div class="map-panel-default" id="map-default">
+            <div class="map-arrow-hint">👈</div>
+            <p>Selecione uma região no mapa para ver dados reais de produção agrícola</p>
+          </div>
+          <!-- Conteúdo dinâmico -->
+          <div class="map-panel-content" id="map-content">
+            <div class="map-region-header">
+              <div class="map-region-flag" id="map-flag">🌿</div>
+              <div>
+                <div class="map-region-name" id="map-name">Região</div>
+                <span class="map-region-tag" id="map-tag">Cultura principal</span>
+              </div>
+            </div>
+
+            <div class="map-stats-grid">
+              <div class="map-stat-box">
+                <div class="map-stat-label">📐 Área Cultivada</div>
+                <div class="map-stat-value accent" id="map-area">—</div>
+              </div>
+              <div class="map-stat-box">
+                <div class="map-stat-label">🌾 Produção/ano</div>
+                <div class="map-stat-value accent" id="map-prod">—</div>
+              </div>
+              <div class="map-stat-box">
+                <div class="map-stat-label">🌡️ Temperatura méd.</div>
+                <div class="map-stat-value" id="map-temp">—</div>
+              </div>
+              <div class="map-stat-box">
+                <div class="map-stat-label">💧 Recurso hídrico</div>
+                <div class="map-stat-value" id="map-water">—</div>
+              </div>
+            </div>
+
+            <!-- Índice de sustentabilidade animado -->
+            <div class="map-sustain-label">
+              <span>♻️ Índice de Sustentabilidade</span>
+              <span id="map-sustain-pct">—</span>
+            </div>
+            <div class="map-sustain-bar">
+              <div class="map-sustain-fill" id="map-sustain-fill"></div>
+            </div>
+
+            <!-- Cultura principal e destaque -->
+            <div class="map-info-row">
+              <span class="map-chip main" id="map-culture">—</span>
+              <span class="map-chip" id="map-tech">—</span>
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray-light);line-height:1.6;margin-top:12px" id="map-desc">—</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- fim .brasil-map-section -->
+
+    <table class="brasil-table reveal" aria-label="Produções do agronegócio brasileiro">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Posição Mundial</th>
+          <th>Produção (2024)</th>
+          <th>Tecnologia</th>
+          <th>Sustentabilidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Soja</td><td class="highlight">🥇 1º lugar</td><td>153 mi ton</td><td>GPS + IA + Drones</td><td class="highlight">Plantio Direto</td></tr>
+        <tr><td>Cana-de-açúcar</td><td class="highlight">🥇 1º lugar</td><td>750 mi ton</td><td>Colheitadeiras Inteligentes</td><td class="highlight">Etanol Limpo</td></tr>
+        <tr><td>Café</td><td class="highlight">🥇 1º lugar</td><td>3,5 mi ton</td><td>Sensores IoT</td><td class="highlight">Certificação Sustentável</td></tr>
+        <tr><td>Laranja</td><td class="highlight">🥇 1º lugar</td><td>17 mi ton</td><td>Monitoramento Satelital</td><td class="highlight">Eficiência Hídrica</td></tr>
+        <tr><td>Milho</td><td>🥈 2º lugar</td><td>137 mi ton</td><td>Biotecnologia + GPS</td><td class="highlight">ILPF</td></tr>
+        <tr><td>Carne Bovina</td><td>🥈 2º lugar</td><td>11 mi ton</td><td>Rastreabilidade Digital</td><td class="highlight">Blockchain Pecuário</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 10 — QUIZ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="quiz" aria-label="Quiz Interativo">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">GAMIFICAÇÃO</div>
+      <h2 class="section-title">Quiz <span class="gradient-text">Agro Evolution</span></h2>
+      <p class="section-sub" style="margin:0 auto">Teste seus conhecimentos sobre tecnologia agrícola, sustentabilidade e o futuro do campo. Complete o quiz e ganhe seu certificado!</p>
+    </div>
+    <div class="quiz-container reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="font-size:0.8rem;color:var(--gray-light)" id="quiz-counter">Pergunta 1 de 10</span>
+        <span style="font-size:0.85rem;font-weight:700;color:var(--green-neon)" id="quiz-points">0 pontos</span>
+      </div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-pbar"></div></div>
+      <div class="quiz-card" id="quiz-card">
+        <div id="quiz-main">
+          <div class="quiz-num" id="quiz-num">PERGUNTA 1 / 10</div>
+          <div class="quiz-q" id="quiz-q">Carregando pergunta...</div>
+          <div class="quiz-options" id="quiz-opts"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()">Próxima Pergunta →</button>
+        </div>
+        <div class="quiz-result" id="quiz-result">
+          <div class="quiz-medal" id="quiz-medal">🏅</div>
+          <div class="quiz-score-big" id="quiz-final-score">0</div>
+          <h3 id="quiz-result-title">Resultado Final</h3>
+          <p id="quiz-result-msg"></p>
+          <button class="cert-btn" onclick="showCert()" style="margin:12px auto;display:inline-flex">🏆 Ver Certificado</button>
+          <button onclick="restartQuiz()" style="padding:12px 28px;border-radius:50px;font-size:0.85rem;font-weight:600;background:rgba(255,255,255,0.08);color:var(--gray-light);border:1px solid rgba(255,255,255,0.15);margin:12px;transition:var(--transition)">🔄 Jogar Novamente</button>
+          <div class="ranking-table" id="ranking-table">
+            <h4>🏆 Ranking Local</h4>
+            <div id="ranking-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 11 — SUSTENTABILIDADE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="sustentabilidade" aria-label="Sustentabilidade no Agro">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">MEIO AMBIENTE</div>
+      <h2 class="section-title">Produção <span class="gradient-text">Sustentável</span></h2>
+      <p class="section-sub" style="margin:0 auto">A verdadeira revolução agrícola não é apenas produzir mais — é produzir melhor, respeitando os limites do planeta.</p>
+    </div>
+    <div class="sustent-grid">
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">☀️</div>
+        <h4>Energia Solar</h4>
+        <p>O Brasil tem o melhor potencial solar do mundo. A energia fotovoltaica está transformando fazendas em geradoras de energia limpa, reduzindo custos e emissões.</p>
+        <div class="sustent-pct">-100% emissões</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">🌱</div>
+        <h4>Bioinsumos</h4>
+        <p>Microrganismos benéficos e extratos naturais substituem agroquímicos. O Brasil é o maior mercado de biológicos agrícolas do mundo, com crescimento anual de 20%.</p>
+        <div class="sustent-pct">+20% ao ano</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">🔄</div>
+        <h4>Plantio Direto</h4>
+        <p>Técnica de conservação do solo que mantém a palha na superfície, evitando erosão, conservando água e sequestro de carbono. O Brasil lidera mundialmente com 35 mi/ha.</p>
+        <div class="sustent-pct">35 mi/ha no Brasil</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">💧</div>
+        <h4>Proteção das Nascentes</h4>
+        <p>Matas ciliares protegidas por lei e restauradas por programas como o Produtor de Água (ANA) garantem a quantidade e qualidade dos recursos hídricos para o campo e as cidades.</p>
+        <div class="sustent-pct">500 mil km² protegidos</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">🌿</div>
+        <h4>Agricultura Regenerativa</h4>
+        <p>Vai além da sustentabilidade: regenera solos, aumenta biodiversidade e sequestra mais carbono do que emite. É a abordagem do futuro para produção alimentar responsável.</p>
+        <div class="sustent-pct">CO₂ negativo</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">♻️</div>
+        <h4>Economia Circular</h4>
+        <p>Resíduos agrícolas se tornam energia (biogás), adubo (compostagem) e novos produtos. O conceito de desperdício zero está chegando ao campo com tecnologias de aproveitamento total.</p>
+        <div class="sustent-pct">Zero desperdício</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">🌫️</div>
+        <h4>Carbono Neutro</h4>
+        <p>Programas de compensação de carbono e mercados de carbono agrícola permitem ao produtor rural ser remunerado por preservar florestas e adotar práticas de baixa emissão.</p>
+        <div class="sustent-pct">+R$ bilhões em créditos</div>
+      </div>
+      <div class="sustent-card reveal">
+        <div class="sustent-icon">🏔️</div>
+        <h4>Conservação do Solo</h4>
+        <p>O solo leva séculos para se formar e pode ser destruído em anos. Técnicas de curvas de nível, cobertura vegetal e rotação de culturas preservam esse recurso insubstituível.</p>
+        <div class="sustent-pct">Solo = futuro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 12 — FUTURO 2050 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="futuro" aria-label="Futuro 2050">
+  <div class="section-inner">
+    <div class="futuro-hero reveal">
+      <div class="section-tag">VISÃO DO FUTURO</div>
+      <h2 class="section-title" style="font-size:clamp(2.5rem,7vw,5rem)">
+        Agricultura <span class="gradient-text">2050</span>
+      </h2>
+      <p>O futuro é verde, inteligente e sustentável. Fazendas autônomas alimentarão bilhões de pessoas enquanto restauram o planeta. A tecnologia e a natureza trabalharão juntas para construir um mundo melhor.</p>
+    </div>
+    <div class="futuro-grid">
+      <div class="futuro-card reveal">
+        <span class="futuro-icon">🤖</span>
+        <h4>Fazendas Autônomas</h4>
+        <p>Robôs inteligentes realizam todo o ciclo produtivo — plantio, trato, colheita — sem intervenção humana, com eficiência e precisão absolutas 24/7.</p>
+      </div>
+      <div class="futuro-card reveal">
+        <span class="futuro-icon">🧠</span>
+        <h4>IA Agrícola Global</h4>
+        <p>Uma superinteligência agrícola coordena toda a produção global, balanceando oferta e demanda, prevenindo crises alimentares e otimizando distribuição em tempo real.</p>
+      </div>
+      <div class="futuro-card reveal">
+        <span class="futuro-icon">🛰️</span>
+        <h4>Satélites Onipresentes</h4>
+        <p>Constelações de milhares de micro-satélites monitoram cada centímetro cultivável do planeta, com resolução de centímetros e dados atualizados a cada hora.</p>
+      </div>
+      <div class="futuro-card reveal">
+        <span class="futuro-icon">🔗</span>
+        <h4>Blockchain Alimentar Global</h4>
+        <p>Todo alimento produzido no planeta terá rastreabilidade completa — do gene da semente à mesa do consumidor — garantindo segurança, qualidade e equidade.</p>
+      </div>
+      <div class="futuro-card reveal">
+        <span class="futuro-icon">⚡</span>
+        <h4>Energia 100% Limpa</h4>
+        <p>O campo será o maior gerador de energia limpa do planeta — solar, eólica, biogás — exportando energia para cidades e contribuindo para a neutralidade climática global.</p>
+      </div>
+      <div class="futuro-card reveal">
+        <span class="futuro-icon">🧬</span>
+        <h4>Biotecnologia Avançada</h4>
+        <p>Culturas geneticamente aperfeiçoadas crescerão em desertos, produzirão proteínas completas, resistirão a qualquer clima e exigirão zero agroquímicos.</p>
+      </div>
+    </div>
+    <div class="futuro-message reveal">
+      <h3>🌍 A Mensagem do Futuro</h3>
+      <p>A agricultura do futuro não é sobre destruir para produzir. É sobre criar harmonia entre tecnologia, ciência e natureza. É sobre alimentar cada pessoa do planeta sem roubar o futuro de nossas crianças. Esse futuro já começou — e ele está no campo, na ciência, nas mãos de quem acredita que é possível fazer diferente. <strong style="color:var(--green-neon)">Agro Forte, Futuro Sustentável.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 13 — EDUCACIONAL -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="educacional" aria-label="Conteúdo Educacional">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">SABIA QUE...</div>
+      <h2 class="section-title">Curiosidades e <span class="gradient-text">Fatos Científicos</span></h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-tag">SOLO</div>
+        <div class="edu-num">3 cm</div>
+        <h4>Formação do Solo</h4>
+        <p>Leva de 200 a 400 anos para a natureza formar apenas 1 centímetro de solo fértil. Um solo degradado pode levar milênios para se recuperar sem intervenção humana adequada.</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-tag">ÁGUA</div>
+        <div class="edu-num">2.000L</div>
+        <h4>Água em um Quilo de Carne</h4>
+        <p>Para produzir 1 kg de carne bovina são necessários cerca de 15.000 litros de água. Já 1 kg de tomate usa apenas 214 litros. A eficiência hídrica na pecuária é um desafio central para o futuro.</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-tag">IA</div>
+        <div class="edu-num">95%</div>
+        <h4>Precisão da IA em Diagnósticos</h4>
+        <p>Sistemas de Inteligência Artificial conseguem identificar mais de 26 doenças em plantas com 95% de precisão analisando fotos — superando especialistas humanos em velocidade e em muitos casos em precisão.</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-tag">BRASIL</div>
+        <div class="edu-num">24,8%</div>
+        <h4>Peso do Agro no PIB</h4>
+        <p>O agronegócio representa 24,8% do PIB brasileiro (IBGE/CEPEA, 2024), emprega 21 milhões de pessoas e é responsável por mais de 45% das exportações nacionais — a base da economia do país.</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-tag">DRONE</div>
+        <div class="edu-num">400 ha</div>
+        <h4>Capacidade Diária de Drone</h4>
+        <p>Um drone agrícola moderno pode mapear ou pulverizar até 400 hectares em um único dia. O mesmo serviço levaria semanas para um operador manual e meses para ser feito a pé.</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-tag">CRISPR</div>
+        <div class="edu-num">1984</div>
+        <h4>Descoberta do CRISPR</h4>
+        <p>A tecnologia CRISPR-Cas9 foi descoberta originalmente em bactérias em 1984 e adaptada para edição genética precisa em 2012. Em 2020, as cientistas Jennifer Doudna e Emmanuelle Charpentier ganharam o Prêmio Nobel por essa descoberta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 14 — FONTES -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="fontes" aria-label="Fontes e Referências">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">EMBASAMENTO CIENTÍFICO</div>
+      <h2 class="section-title">Fontes e <span class="gradient-text">Referências</span></h2>
+      <p class="section-sub" style="margin:0 auto">Todo o conteúdo do AGRO EVOLUTION é fundamentado em dados e pesquisas de fontes científicas e institucionais reconhecidas mundialmente.</p>
+    </div>
+    <div class="sources-grid">
+      <div class="source-card reveal"><div class="source-logo">🌿</div><div><h5>EMBRAPA</h5><p>Empresa Brasileira de Pesquisa Agropecuária — Dados sobre agricultura tropical, Cerrado, bioinsumos e tecnologias brasileiras.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🌾</div><div><h5>FAO — ONU</h5><p>Food and Agriculture Organization — Projeções de demanda alimentar, segurança alimentar e estatísticas globais de produção.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🇺🇳</div><div><h5>ONU / PNUMA</h5><p>Programa das Nações Unidas para o Meio Ambiente — Dados sobre mudanças climáticas e impacto ambiental da agricultura.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">📊</div><div><h5>IBGE / CEPEA</h5><p>Instituto Brasileiro de Geografia e Estatística e Centro de Estudos Avançados em Economia Aplicada — PIB do agronegócio.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🚀</div><div><h5>NASA Earth Data</h5><p>Satélites Landsat e MODIS — Dados de monitoramento de cobertura vegetal, temperatura e uso do solo no planeta.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🏦</div><div><h5>Banco Mundial</h5><p>World Bank — Relatórios sobre segurança alimentar global, financiamento agrícola e desenvolvimento rural sustentável.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🌽</div><div><h5>FAEP / SENAR-PR</h5><p>Federação da Agricultura do Estado do Paraná e Serviço Nacional de Aprendizagem Rural — Dados regionais do agro paranaense.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🔬</div><div><h5>IDR-Paraná</h5><p>Instituto de Desenvolvimento Rural do Paraná — Dados sobre extensão rural, tecnologias e produção agrícola no Paraná.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🌏</div><div><h5>Ministério da Agricultura</h5><p>MAPA — Políticas agrícolas, dados de exportação, registros de defensivos e programas de desenvolvimento do agro nacional.</p></div></div>
+      <div class="source-card reveal"><div class="source-logo">🛰️</div><div><h5>Google Earth Engine</h5><p>Plataforma de análise geoespacial — Dados de sensoriamento remoto, NDVI e monitoramento de lavouras via satélite.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-logo">🌱 AGRO EVOLUTION</div>
+  <div class="footer-tagline">
+    Projeto desenvolvido por <strong style="color:var(--green-neon)">Mel Luize</strong> para o Concurso Agrinho 2026.<br/>
+    Inspirando a próxima geração através da tecnologia, inovação e sustentabilidade.
+  </div>
+  <div style="font-size:0.85rem;color:var(--gray-light);margin-bottom:16px;line-height:1.7;max-width:600px;margin-left:auto;margin-right:auto">
+    <em>"Agro Forte, Futuro Sustentável: equilíbrio entre produção e meio ambiente"</em><br/>
+    Tema Oficial — Concurso Agrinho 2026 — Paraná, Brasil
+  </div>
+  <hr class="footer-divider"/>
+  <div class="footer-bottom">
+    <div class="footer-credit">
+      AGRO EVOLUTION © 2026 | Desenvolvido por <strong>Mel Luize</strong> | Concurso Agrinho 2026 | Agro Forte, Futuro Sustentável.
+    </div>
+    <div class="footer-links">
+      <a href="#hero">Início</a>
+      <a href="#timeline">Evolução</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#fontes">Fontes</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<script>
+// ─── UTILITIES ────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const qs = s => document.querySelector(s);
+const qsa = s => document.querySelectorAll(s);
+
+// ─── NAVBAR & SCROLL ─────────────────────────────────────────────────────
+let lastScroll = 0;
+const navbar = $('navbar');
+window.addEventListener('scroll', () => {
+  const links = qsa('.nav-links a');
+  const sections = qsa('section[id]');
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  links.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === `#${current}`); });
+  lastScroll = window.scrollY;
+}, { passive: true });
+
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function toggleMenu() {
+  const m = $('mobile-menu');
+  m.classList.toggle('open');
+}
+function closeMenu() { $('mobile-menu').classList.remove('open'); }
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      animateElementsIn(e.target);
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+qsa('.reveal').forEach(el => revealObserver.observe(el));
+
+function animateElementsIn(container) {
+  // Bar fills
+  container.querySelectorAll('.challenge-bar-fill[data-width]').forEach(b => {
+    setTimeout(() => b.style.width = b.dataset.width + '%', 300);
+  });
+  container.querySelectorAll('.bar-fill[data-width]').forEach(b => {
+    setTimeout(() => b.style.width = b.dataset.width + '%', 400);
+  });
+  // Counters
+  container.querySelectorAll('[data-target]').forEach(el => animateCounter(el));
+  // Mini chart bars
+  container.querySelectorAll('.mini-bar[data-h]').forEach((b, i) => {
+    setTimeout(() => b.style.height = b.dataset.h + '%', 200 + i * 80);
+  });
+  // Ring charts
+  animateRings();
+}
+
+// ─── COUNTER ANIMATION ───────────────────────────────────────────────────
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = Date.now();
+  const isFloat = target % 1 !== 0;
+  const tick = () => {
+    const progress = Math.min((Date.now() - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const val = isFloat ? (target * ease).toFixed(1) : Math.floor(target * ease);
+    el.textContent = val + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// Global observer for counters
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-target]').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+qsa('.brasil-intro').forEach(el => counterObserver.observe(el));
+
+// ─── PARTICLES ────────────────────────────────────────────────────────────
+const canvas = $('particles-canvas');
+const pctx = canvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 80;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.r = Math.random() * 2 + 0.5;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '74,222,128' : '56,189,248';
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+  }
+  draw() {
+    pctx.beginPath();
+    pctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    pctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+    pctx.fill();
+  }
+}
+
+for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+function connectParticles() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        pctx.beginPath();
+        pctx.strokeStyle = `rgba(74,222,128,${0.08 * (1 - dist/100)})`;
+        pctx.lineWidth = 0.5;
+        pctx.moveTo(particles[i].x, particles[i].y);
+        pctx.lineTo(particles[j].x, particles[j].y);
+        pctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  pctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  connectParticles();
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── GALLERY ──────────────────────────────────────────────────────────────
+function filterGallery(cat, btn) {
+  qsa('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  qsa('.gallery-item').forEach(item => {
+    const show = cat === 'todos' || item.dataset.cat === cat;
+    item.style.display = show ? 'block' : 'none';
+    item.style.opacity = show ? '1' : '0';
+  });
+}
+function openLightbox(src, alt) {
+  $('lightbox-img').src = src;
+  $('lightbox-img').alt = alt;
+  $('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  $('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) closeLightbox(); });
+
+// ─── DASHBOARD ────────────────────────────────────────────────────────────
+function animateRings() {
+  const rings = [
+    { id:'ring1', pct:78 },
+    { id:'ring2', pct:92 },
+    { id:'ring3', pct:65 }
+  ];
+  rings.forEach(r => {
+    const el = $(r.id);
+    if (!el) return;
+    const circum = 283;
+    const offset = circum - (circum * r.pct / 100);
+    setTimeout(() => el.style.strokeDashoffset = offset, 400);
+  });
+}
+
+// Animate mini chart on scroll
+const dashObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      qsa('.mini-bar[data-h]').forEach((b, i) => {
+        setTimeout(() => b.style.height = b.dataset.h + '%', 150 + i * 80);
+      });
+      animateRings();
+      dashObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+if ($('dashboard')) dashObserver.observe($('dashboard'));
+
+// Live dashboard updates
+setInterval(() => {
+  if ($('temp-val')) $('temp-val').textContent = (26 + Math.random() * 4).toFixed(1) + '°C';
+  if ($('umid-val')) $('umid-val').textContent = (68 + Math.random() * 8).toFixed(0) + '%';
+  if ($('vento-val')) $('vento-val').textContent = (10 + Math.random() * 6).toFixed(0) + ' km/h';
+  if ($('solar-val')) $('solar-val').textContent = (3.8 + Math.random() * 1.2).toFixed(1) + ' kWh';
+}, 3000);
+
+// ─── SIMULATOR ────────────────────────────────────────────────────────────
+function updateSim() {
+  $('area-val').textContent = parseInt($('area').value).toLocaleString('pt-BR') + ' ha';
+  $('agua-val').textContent = parseInt($('agua').value).toLocaleString('pt-BR') + ' m³/ha';
+  $('producao-val').textContent = $('producao').value + ' sc/ha';
+  $('sensores-val').textContent = $('sensores').value + ' sensores';
+  $('solar-val2') && ($('solar-val2').textContent = $('solar').value + '%');
+  const s = $('solar'); if (s) document.getElementById('solar-val').textContent = s.value + '%';
+}
+
+function runSimulation() {
+  const area = parseInt($('area').value);
+  const agua = parseInt($('agua').value);
+  const prod = parseInt($('producao').value);
+  const sens = parseInt($('sensores').value);
+  const solar = parseInt($('solar').value);
+  const tech = parseInt($('tecnologia').value);
+
+  const techMultiplier = [0, 0.05, 0.2, 0.45, 0.68, 0.90][tech];
+  const sensorBonus = Math.min(sens / 200, 1) * 0.15;
+  const solarBonus = solar / 100 * 0.2;
+
+  const aguaEcon = Math.round((techMultiplier * 0.7 + sensorBonus * 0.3) * 100);
+  const carbonRed = Math.round((techMultiplier * 0.6 + solarBonus * 0.4) * 100);
+  const prodInc = Math.round((techMultiplier * 0.8 + sensorBonus * 0.2) * 100);
+  const energEff = Math.round(solar * 0.9 + techMultiplier * 15);
+  const impact = Math.round((techMultiplier * 0.7 + solarBonus * 0.2 + sensorBonus * 0.1) * 100);
+  const esg = Math.round((aguaEcon * 0.2 + carbonRed * 0.25 + prodInc * 0.2 + energEff * 0.15 + impact * 0.2));
+  const esgCapped = Math.min(esg, 100);
+
+  const setResult = (idVal, idBar, val, suffix) => {
+    $(idVal).textContent = val + suffix;
+    setTimeout(() => $(idBar).style.width = Math.min(val, 100) + '%', 100);
+  };
+  setResult('r-agua','rb-agua', aguaEcon, '%');
+  setResult('r-carbon','rb-carbon', carbonRed, '%');
+  setResult('r-prod','rb-prod', prodInc, '%');
+  setResult('r-energy','rb-energy', energEff, '%');
+  setResult('r-impact','rb-impact', impact, '%');
+
+  $('esg-score').textContent = esgCapped;
+  const msgs = ['Precisa melhorar','Regular','Bom','Muito bom','Excelente','Referência Sustentável'];
+  const msgIdx = Math.floor(esgCapped / 20);
+  $('esg-msg').textContent = msgs[Math.min(msgIdx, 5)] + ' — ESG Agrícola';
+  $('esg-score').style.color = esgCapped >= 70 ? 'var(--green-neon)' : esgCapped >= 40 ? 'var(--gold)' : '#f87171';
+}
+updateSim();
+
+// ─── AI LABORATORY ────────────────────────────────────────────────────────
+const aiResponses = {
+  'Soja': {
+    'Nenhuma': ['✓ Solo adequado para soja de alto rendimento', '✓ Nitrobifix recomendado: economia de 100% em N mineral', '→ Inoculação com Bradyrhizobium japonicum indicada', '→ Monitoramento de ferrugem asiática preventivo'],
+    'Baixa': ['⚠ Presença inicial de percevejos detectada no setor C', '→ Aplicação de feromônio sexual para monitoramento', '→ Inimigos naturais suficientes — aguardar 5 dias', '✓ Sem necessidade de aplicação química no momento'],
+    'Alta': ['🚨 ALERTA CRÍTICO: Pressão de pragas acima do limiar', '→ Aplicação emergencial em 24h — Setor A e B', '→ Drone #01 disponível para aplicação noturna', '→ Isolamento preventivo do setor D recomendado'],
+    'Crítica': ['🔴 EMERGÊNCIA: Infestação crítica detectada', '→ ACIONAMENTO IMEDIATO DA EQUIPE DE CAMPO', '→ Suspender irrigação automaticamente — ativado', '→ Notificando central de controle...']
+  }
+};
+
+function runAI() {
+  const solo = $('ia-solo').value;
+  const cultura = $('ia-cultura').value;
+  const umid = parseInt($('ia-umid').value);
+  const temp = parseFloat($('ia-temp').value);
+  const ph = parseFloat($('ia-ph').value);
+  const pragas = $('ia-pragas').value;
+
+  const body = $('ia-body');
+  body.innerHTML = '';
+
+  const lines = [
+    { t: 'cmd', text: `$ AGRO_AI --analyze --culture="${cultura}" --soil="${solo}"` },
+    { t: 'out', text: '▸ Inicializando análise multivariável...' },
+    { t: 'out', text: `▸ Solo: ${solo} | pH: ${ph} | Umidade: ${umid}%` },
+    { t: 'out', text: `▸ Temperatura: ${temp}°C | Cultura: ${cultura}` },
+    { t: 'out', text: `▸ Pressão de pragas: ${pragas}` },
+    { t: 'info', text: '▸ Carregando modelos de Machine Learning...' },
+    { t: 'out', text: '✓ RandomForest v4.2 — 97.3% precisão' },
+    { t: 'out', text: '✓ CNN ImageNet-Agro — ativo' },
+    { t: 'info', text: '━━━ DIAGNÓSTICO DE SOLO ━━━' },
+    { t: ph < 5.5 ? 'warn' : 'out', text: ph < 5.5 ? `⚠ pH ${ph} — Recomendado: calagem (2.5 t/ha calcário)` : `✓ pH ${ph} — Faixa ideal para ${cultura}` },
+    { t: umid < 40 ? 'warn' : 'out', text: umid < 40 ? `⚠ Umidade crítica: ${umid}% — Irrigação automática ativada` : `✓ Umidade: ${umid}% — Condições adequadas` },
+    { t: temp > 38 ? 'warn' : 'out', text: temp > 38 ? `⚠ Temperatura elevada: ${temp}°C — Estresse térmico possível` : `✓ Temperatura ${temp}°C — Dentro do ideal` },
+    { t: 'info', text: '━━━ ANÁLISE DE PRAGAS ━━━' },
+    ...((aiResponses[cultura] || aiResponses['Soja'])[pragas] || aiResponses['Soja']['Nenhuma']).map(r => ({ t: r.startsWith('🚨') || r.startsWith('🔴') ? 'err' : r.startsWith('⚠') ? 'warn' : 'out', text: r })),
+    { t: 'info', text: '━━━ RECOMENDAÇÕES AGRONÔMICAS ━━━' },
+    { t: 'out', text: `→ Próxima aplicação foliar: ${new Date(Date.now()+7*86400000).toLocaleDateString('pt-BR')}` },
+    { t: 'out', text: `→ Previsão de colheita: ${Math.round(60 + (umid/100)*20 + (ph>5.5?15:0))} sc/ha` },
+    { t: 'out', text: `→ Drone recomendado para mapeamento: Setores A, B, C` },
+    { t: 'info', text: '▸ Análise concluída. Sistema monitorando continuamente.' },
+  ];
+
+  let delay = 0;
+  lines.forEach(line => {
+    delay += 120;
+    setTimeout(() => {
+      const div = document.createElement('div');
+      div.className = `ia-line ${line.t}`;
+      div.textContent = line.text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }, delay);
+  });
+
+  // Update alerts panel
+  setTimeout(() => {
+    const alertsDiv = $('ia-alerts');
+    alertsDiv.innerHTML = '';
+    const alerts = [
+      { type: ph >= 5.5 ? 'success' : 'warn', icon: '🌱', msg: ph >= 5.5 ? `pH do solo ideal (${ph}) para ${cultura}` : `pH abaixo do ideal — Aplicar calcário` },
+      { type: umid >= 40 ? 'success' : 'warn', icon: '💧', msg: umid >= 40 ? `Umidade adequada (${umid}%)` : `Umidade baixa — Irrigação ativada` },
+      { type: pragas === 'Nenhuma' || pragas === 'Baixa' ? 'success' : 'info', icon: '🔍', msg: `Pragas: ${pragas} — ${pragas === 'Alta' || pragas === 'Crítica' ? 'Intervenção recomendada!' : 'Monitoramento normal'}` },
+    ];
+    alerts.forEach(a => {
+      const div = document.createElement('div');
+      div.className = `ia-alert ${a.type}`;
+      div.innerHTML = `<span>${a.icon}</span><span>${a.msg}</span>`;
+      alertsDiv.appendChild(div);
+    });
+  }, delay + 200);
+}
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────────
+const quizQuestions = [
+  { q:'O que é Agricultura de Precisão?', opts:['Uso de ferramentas manuais apenas','Aplicação de tecnologias para otimizar recursos em cada ponto do campo','Plantio sem uso de máquinas','Técnica de regar plantas com precisão'], ans:1, exp:'Agricultura de Precisão usa GPS, sensores e dados para aplicar insumos exatamente onde e quando necessário, reduzindo desperdícios e aumentando a eficiência.' },
+  { q:'Qual tecnologia permite monitorar lavouras do espaço?', opts:['Blockchain','Bioinsumos','Sensores de temperatura','Satélites de observação da Terra'], ans:3, exp:'Satélites como Landsat (NASA) e Sentinel (ESA) capturam imagens de toda a superfície terrestre, permitindo monitorar a saúde das lavouras via índice NDVI.' },
+  { q:'O que significa IoT na agricultura?', opts:['Índice de Otimização do Território','Internet of Things — rede de sensores conectados','Instrumento de Observação do Trigo','Irrigação Orientada por Temperatura'], ans:1, exp:'IoT (Internet das Coisas) conecta sensores, drones, máquinas e sistemas de irrigação à internet, permitindo monitoramento e controle em tempo real de toda a fazenda.' },
+  { q:'Qual é o papel da EMBRAPA para o agro brasileiro?', opts:['Fiscaliza fazendas por multas ambientais','Realiza pesquisa agropecuária que transformou o Cerrado e criou tecnologias tropicais','Gerencia importações de alimentos','Distribui alimentos em cidades'], ans:1, exp:'A EMBRAPA, fundada em 1973, desenvolveu mais de 9.000 tecnologias que permitiram ao Brasil se tornar potência agrícola mundial, incluindo a adaptação da soja ao Cerrado.' },
+  { q:'O que é Agricultura Regenerativa?', opts:['Plantio apenas em áreas degradadas','Uso de robôs para arar o solo','Sistema que restaura o solo, aumenta biodiversidade e sequestra carbono','Técnica de irrigação subterrânea'], ans:2, exp:'Agricultura Regenerativa vai além da sustentabilidade — ela regenera ativamente o solo, aumenta a biodiversidade e captura mais carbono do que emite, contribuindo para reverter mudanças climáticas.' },
+  { q:'O que é CRISPR na agricultura?', opts:['Técnica de irrigação por gotejamento','Ferramenta de edição genética precisa para criar culturas mais resistentes','Sistema de rastreamento por código QR','Fertilizante orgânico de alta tecnologia'], ans:1, exp:'CRISPR-Cas9 é uma tecnologia de edição genética que permite modificar o DNA das plantas com precisão, criando culturas mais resistentes a pragas, secas e com maior valor nutricional.' },
+  { q:'Qual é a principal vantagem dos drones agrícolas?', opts:['Apenas tirar fotos bonitas do campo','Substituir totalmente os agricultores','Mapear grandes áreas rapidamente e aplicar insumos com precisão, reduzindo desperdícios','Transportar cargas pesadas entre fazendas'], ans:2, exp:'Drones agrícolas mapeiam centenas de hectares em um dia, identificam problemas invisíveis ao olho humano e aplicam defensivos com precisão, reduzindo em até 40% o uso de agroquímicos.' },
+  { q:'O que é Blockchain no contexto alimentar?', opts:['Tipo de pesticida moderno','Rede de computadores para jogos online','Registro digital imutável que garante rastreabilidade dos alimentos do campo à mesa','Técnica de congelamento de alimentos'], ans:2, exp:'Blockchain no agro cria um registro digital imutável de cada etapa da produção alimentar — do plantio ao supermercado — garantindo transparência, rastreabilidade e combatendo fraudes alimentares.' },
+  { q:'Como o Brasil pode produzir mais sem desmatar mais?', opts:['É impossível — mais produção exige mais terra','Com intensificação sustentável: mais tecnologia na mesma área já plantada','Importando mais alimentos de outros países','Reduzindo o consumo de alimentos da população'], ans:1, exp:'Através da intensificação sustentável — com tecnologias como GPS, IA, sensores e bioinsumos — é possível aumentar produtividade nas áreas já cultivadas sem precisar desmatar novas áreas.' },
+  { q:'Qual a porcentagem do PIB brasileiro que vem do agronegócio?', opts:['Cerca de 5%','Aproximadamente 10%','Em torno de 15%','Cerca de 25%'], ans:3, exp:'O agronegócio representou 24,8% do PIB brasileiro em 2024 (IBGE/CEPEA), empregando 21 milhões de pessoas e sendo responsável por mais de 45% das exportações nacionais.' },
+];
+
+let quizState = { q: 0, score: 0, answered: false, ranking: JSON.parse(localStorage.getItem('agro_ranking') || '[]') };
+
+function loadQuestion() {
+  const q = quizQuestions[quizState.q];
+  $('quiz-num').textContent = `PERGUNTA ${quizState.q + 1} / ${quizQuestions.length}`;
+  $('quiz-counter').textContent = `Pergunta ${quizState.q + 1} de ${quizQuestions.length}`;
+  $('quiz-q').textContent = q.q;
+  $('quiz-pbar').style.width = (quizState.q / quizQuestions.length * 100) + '%';
+  const optsDiv = $('quiz-opts');
+  optsDiv.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.setAttribute('role','radio');
+    btn.setAttribute('aria-label', `Opção ${letters[i]}: ${opt}`);
+    btn.innerHTML = `<span class="quiz-opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    optsDiv.appendChild(btn);
+  });
+  $('quiz-feedback').style.display = 'none';
+  $('quiz-next').style.display = 'none';
+  $('quiz-points').textContent = quizState.score + ' pontos';
+  quizState.answered = false;
+}
+
+function selectAnswer(idx, btn) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizQuestions[quizState.q];
+  const correct = idx === q.ans;
+  if (correct) quizState.score += 10;
+  qsa('.quiz-opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+  const fb = $('quiz-feedback');
+  fb.className = `quiz-feedback ${correct ? 'correct' : 'wrong'}`;
+  fb.innerHTML = `<strong>${correct ? '✅ Correto!' : '❌ Incorreto!'}</strong> ${q.exp}`;
+  fb.style.display = 'block';
+  $('quiz-next').style.display = 'inline-block';
+  $('quiz-points').textContent = quizState.score + ' pontos';
+}
+
+function nextQuestion() {
+  quizState.q++;
+  if (quizState.q >= quizQuestions.length) showResult();
+  else loadQuestion();
+}
+
+function showResult() {
+  $('quiz-pbar').style.width = '100%';
+  $('quiz-main').style.display = 'none';
+  $('quiz-result').style.display = 'block';
+  const pct = quizState.score / (quizQuestions.length * 10) * 100;
+  $('quiz-final-score').textContent = quizState.score + ' / ' + (quizQuestions.length * 10);
+  const medals = ['🥉','🥈','🥇','🏆'];
+  const medals_idx = pct < 50 ? 0 : pct < 70 ? 1 : pct < 90 ? 2 : 3;
+  $('quiz-medal').textContent = medals[medals_idx];
+  const titles = ['Continue estudando!','Bom trabalho!','Muito bem!','Excelente! Especialista Agro!'];
+  const descs = ['Explore mais o conteúdo do site e tente novamente.','Você conhece bem o mundo do agro, mas há mais para aprender!','Seus conhecimentos sobre agricultura e tecnologia são sólidos!','Você domina o futuro do campo! Parabéns, especialista!'];
+  $('quiz-result-title').textContent = titles[medals_idx];
+  $('quiz-result-msg').textContent = descs[medals_idx];
+  // Save ranking
+  const entry = { score: quizState.score, date: new Date().toLocaleDateString('pt-BR') };
+  quizState.ranking.unshift(entry);
+  quizState.ranking = quizState.ranking.slice(0, 5);
+  localStorage.setItem('agro_ranking', JSON.stringify(quizState.ranking));
+  // Render ranking
+  const list = $('ranking-list');
+  list.innerHTML = '';
+  quizState.ranking.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'ranking-row';
+    div.innerHTML = `<div class="rank-pos">${i+1}</div><span>Tentativa ${quizState.ranking.length - i}</span><span style="margin-left:auto;font-weight:700;color:var(--green-neon)">${r.score} pts</span><span style="color:var(--gray-light);font-size:0.75rem">${r.date}</span>`;
+    list.appendChild(div);
+  });
+}
+
+function restartQuiz() {
+  quizState.q = 0; quizState.score = 0; quizState.answered = false;
+  $('quiz-main').style.display = 'block';
+  $('quiz-result').style.display = 'none';
+  loadQuestion();
+}
+
+function showCert() {
+  $('cert-score-label').textContent = `Pontuação: ${quizState.score} / ${quizQuestions.length * 10} pontos`;
+  $('cert-overlay').classList.add('open');
+}
+function closeCert() { $('cert-overlay').classList.remove('open'); }
+
+// Init quiz
+loadQuestion();
+
+// ─── ACCESSIBILITY FAB (WhatsApp style) ──────────────────────────────────
+let currentTheme = 'dark';
+let isContrast = false;
+let fontSize = 16;
+let ttsActive = false;
+let ttsUtterance = null;
+let a11yOpen = false;
+
+function toggleA11yFab() {
+  a11yOpen = !a11yOpen;
+  const fab = $('a11y-fab');
+  const toggle = $('a11y-toggle');
+  const opts = $('a11y-options');
+  fab.classList.toggle('is-open', a11yOpen);
+  toggle.classList.toggle('open', a11yOpen);
+  toggle.setAttribute('aria-expanded', a11yOpen);
+  opts.setAttribute('aria-hidden', !a11yOpen);
+}
+
+function closeA11yFab() {
+  a11yOpen = false;
+  $('a11y-fab').classList.remove('is-open');
+  $('a11y-toggle').classList.remove('open');
+  $('a11y-toggle').setAttribute('aria-expanded', false);
+  $('a11y-options').setAttribute('aria-hidden', true);
+}
+
+function toggleTheme() {
+  if (isContrast) return;
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.body.dataset.theme = currentTheme;
+  $('a11y-theme-btn').textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+}
+
+function toggleContrast() {
+  isContrast = !isContrast;
+  document.body.dataset.theme = isContrast ? 'contrast' : currentTheme;
+}
+
+function changeFontSize(delta) {
+  fontSize = Math.max(12, Math.min(22, fontSize + delta));
+  document.documentElement.style.fontSize = fontSize + 'px';
+}
+
+function readAloud() {
+  if (!('speechSynthesis' in window)) { alert('Seu navegador não suporta leitura em voz alta.'); return; }
+  if (ttsActive) {
+    window.speechSynthesis.cancel();
+    ttsActive = false;
+    $('tts-btn').textContent = '🔊';
+    return;
+  }
+  let text = 'AGRO EVOLUTION. A Jornada da Agricultura 1.0 ao Agro 5.0. ';
+  const sections = qsa('section[id]');
+  let currentSection = null;
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) currentSection = s; });
+  if (currentSection) {
+    currentSection.querySelectorAll('h1,h2,h3,p').forEach(h => { text += h.textContent + ' '; });
+  }
+  ttsUtterance = new SpeechSynthesisUtterance(text.substring(0, 2000));
+  ttsUtterance.lang = 'pt-BR';
+  ttsUtterance.rate = 0.9;
+  ttsUtterance.onend = () => { ttsActive = false; $('tts-btn').textContent = '🔊'; };
+  window.speechSynthesis.speak(ttsUtterance);
+  ttsActive = true;
+  $('tts-btn').textContent = '⏹';
+}
+
+// ─── MAPA INTERATIVO DO BRASIL ────────────────────────────────────────────
+const REGION_DATA = {
+  norte: {
+    nome: 'Região Norte',
+    flag: '🌊',
+    tag: 'Maior bacia hidrográfica do planeta',
+    tagColor: '#0ea5e9',
+    area: '2,8 mi ha cultivados',
+    prod: '12,4 mi ton/ano',
+    temp: '24–28 °C',
+    water: 'Bacia Amazônica',
+    sustain: 78,
+    sustainColor: 'linear-gradient(90deg,#0ea5e9,#38bdf8)',
+    culture: '🌿 Dendê, Açaí, Soja',
+    tech: '⚡ Sensores IoT + Satélites',
+    desc: 'O Norte abriga a maior biodiversidade do planeta. O manejo sustentável da floresta e o cultivo de produtos nativos como açaí, castanha e dendê são prioridade absoluta, aliados a tecnologias de monitoramento satelital para combater o desmatamento.'
+  },
+  nordeste: {
+    nome: 'Região Nordeste',
+    flag: '🌵',
+    tag: 'Polo fruticultor e pecuário',
+    tagColor: '#f59e0b',
+    area: '11,2 mi ha cultivados',
+    prod: '35 mi ton/ano',
+    temp: '22–32 °C',
+    water: 'São Francisco / Cisternas',
+    sustain: 62,
+    sustainColor: 'linear-gradient(90deg,#d97706,#f59e0b)',
+    culture: '🍇 Frutas, Cana, Algodão',
+    tech: '💧 Irrigação por gotejamento',
+    desc: 'Apesar do desafio climático do semiárido, o Nordeste é referência mundial em fruticultura irrigada no Vale do São Francisco. Tecnologias como gotejamento de precisão e dessalinização solar transformam o sertão em celeiro de frutas exportadas para a Europa.'
+  },
+  co: {
+    nome: 'Centro-Oeste',
+    flag: '🌾',
+    tag: 'Maior produtor de grãos do Brasil',
+    tagColor: '#4ade80',
+    area: '30,5 mi ha cultivados',
+    prod: '165 mi ton/ano',
+    temp: '20–28 °C',
+    water: 'Cerrado / Aquífero Guarani',
+    sustain: 71,
+    sustainColor: 'linear-gradient(90deg,#166534,#4ade80)',
+    culture: '🫘 Soja, Milho, Algodão',
+    tech: '🛰️ GPS de precisão + IA',
+    desc: 'O Centro-Oeste é o coração do agronegócio brasileiro — o Mato Grosso sozinho é o maior produtor de soja do mundo. O Cerrado, transformado pela pesquisa da EMBRAPA, concentra as fazendas mais tecnológicas do planeta, com uso intensivo de GPS, drones e inteligência artificial.'
+  },
+  sudeste: {
+    nome: 'Região Sudeste',
+    flag: '☕',
+    tag: 'Polo cafeeiro e citricultor',
+    tagColor: '#c084fc',
+    area: '9,8 mi ha cultivados',
+    prod: '42 mi ton/ano',
+    temp: '18–26 °C',
+    water: 'Rios Paraná / Grande',
+    sustain: 69,
+    sustainColor: 'linear-gradient(90deg,#7e22ce,#c084fc)',
+    culture: '☕ Café, Cana, Laranja',
+    tech: '🤖 IA + Blockchain rastreável',
+    desc: 'O Sudeste combina a tradição cafeeira de Minas Gerais e São Paulo com a mais alta tecnologia do agro. São Paulo é líder mundial em cana-de-açúcar e etanol. Minas produz o café mais premiado do mundo. O Espírito Santo avança em agritech e rastreabilidade blockchain de alimentos.'
+  },
+  sul: {
+    nome: 'Região Sul',
+    flag: '🐄',
+    tag: 'Líder em grãos e proteína animal',
+    tagColor: '#fca5a5',
+    area: '18,4 mi ha cultivados',
+    prod: '78 mi ton/ano',
+    temp: '14–22 °C',
+    water: 'Aqüífero Guarani / Iguaçu',
+    sustain: 84,
+    sustainColor: 'linear-gradient(90deg,#b91c1c,#fca5a5)',
+    culture: '🌽 Soja, Milho, Suínos, Aves',
+    tech: '🌿 Plantio Direto + ILPF',
+    desc: 'O Sul tem o maior índice de sustentabilidade do Brasil. Paraná, Santa Catarina e Rio Grande do Sul são líderes mundiais em plantio direto e integração lavoura-pecuária-floresta (ILPF). A região exporta para mais de 150 países e é modelo de agricultura de alta tecnologia com baixo impacto ambiental.'
+  }
+};
+
+let activeRegion = null;
+
+function selectRegion(regionKey) {
+  const data = REGION_DATA[regionKey];
+  if (!data) return;
+
+  // Atualiza classe ativa no SVG
+  qsa('.br-region').forEach(p => p.classList.remove('active'));
+  const path = qs(`.br-region[data-region="${regionKey}"]`);
+  if (path) path.classList.add('active');
+
+  // Oculta default, mostra conteúdo
+  $('map-default').style.display = 'none';
+  const content = $('map-content');
+  content.classList.remove('visible');
+
+  // Popula os campos
+  $('map-flag').textContent = data.flag;
+  $('map-name').textContent = data.nome;
+  const tag = $('map-tag');
+  tag.textContent = data.tag;
+  tag.style.background = data.tagColor + '22';
+  tag.style.color = data.tagColor;
+  tag.style.borderColor = data.tagColor + '44';
+  $('map-area').textContent = data.area;
+  $('map-prod').textContent = data.prod;
+  $('map-temp').textContent = data.temp;
+  $('map-water').textContent = data.water;
+  $('map-sustain-pct').textContent = data.sustain + '%';
+  const fill = $('map-sustain-fill');
+  fill.style.background = data.sustainColor;
+  fill.style.width = '0%';
+  $('map-culture').textContent = data.culture;
+  $('map-tech').textContent = data.tech;
+  $('map-desc').textContent = data.desc;
+
+  // Anima entrada do conteúdo
+  requestAnimationFrame(() => {
+    content.classList.add('visible');
+    setTimeout(() => { fill.style.width = data.sustain + '%'; }, 80);
+  });
+
+  activeRegion = regionKey;
+}
+
+// ─── HERO VIDEO FALLBACK ──────────────────────────────────────────────────
+(function initHeroVideo() {
+  const video = qs('.hero-video');
+  if (!video) return;
+  video.addEventListener('error', () => {
+    video.style.display = 'none';
+    const fb = $('hero-fallback');
+    if (fb) fb.style.display = 'block';
+  });
+  // Se o vídeo não carregou nada em 3s, ativa fallback
+  setTimeout(() => {
+    if (video.readyState === 0) {
+      video.style.display = 'none';
+      const fb = $('hero-fallback');
+      if (fb) fb.style.display = 'block';
+    }
+  }, 3000);
+})();
+
+// ─── KEYBOARD NAV ─────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeCert(); closeMenu(); closeA11yFab(); }
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    qsa('.hero-stat .stat-num[data-target]').forEach(animateCounter);
+  }, 500);
+});
+</script>
+</body>
+</html>
